@@ -1,8 +1,8 @@
-# 構成
+# ScholarKit の構成
 
 [[Admin|Admin に戻る]]　·　[[AGENTS/agent-instructions|エージェントへの指示]]　·　[[AGENTS/guide|操作ガイド]]
 
-編集するデータは [WebsiteCMS](../) に集まっています。Obsidian はこのフォルダだけを開きます。開発時はプロジェクト全体を開きます。
+ScholarKit はサイト全体のテンプレート名です。原稿と管理画面は、Obsidian の保管庫 [WebsiteCMS](../) にあります。Obsidian はこのフォルダだけを開きます。開発時はプロジェクト全体を開きます。
 
 文書の原本は `WebsiteCMS/AGENTS/` にあります。Obsidian の閲覧モードでは、WebsiteCMS プラグインが保管庫外のソースファイルへのリンクを Finder で表示し、PDF は直接開きます。
 

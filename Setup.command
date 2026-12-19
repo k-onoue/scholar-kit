@@ -10,7 +10,7 @@ fail() {
   exit 1
 }
 
-echo "WebsiteCMS · 初回セットアップ"
+echo "ScholarKit · 初回セットアップ"
 if [[ "$(uname)" == Darwin && ! -d /Applications/Obsidian.app && ! -d "$HOME/Applications/Obsidian.app" ]]; then
   echo "Obsidian が見つかりません。https://obsidian.md/download からインストールしてください。"
   if [[ -t 0 ]]; then open 'https://obsidian.md/download'; fi

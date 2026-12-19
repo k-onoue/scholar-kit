@@ -78,6 +78,7 @@ test('an empty Pages repository receives only reviewed output and supports updat
   await send(first.digest);
   const tree = git('--git-dir=' + remote, 'ls-tree', '-r', '--name-only', 'main');
   assert.equal(tree, '.nojekyll\n.website-pages\nindex.html');
+  assert.equal(git('--git-dir=' + remote, 'show', 'main:.website-pages'), 'scholar-kit/sample');
   assert(existsSync(profile));
   await send(first.digest);
   assert.equal(git('--git-dir=' + remote, 'rev-list', '--count', 'main'), '1');
@@ -87,6 +88,21 @@ test('an empty Pages repository receives only reviewed output and supports updat
   assert.equal(git('--git-dir=' + remote, 'show', 'main:index.html'), 'second');
   assert.equal(git('--git-dir=' + remote, 'rev-list', '--count', 'main'), '2');
   await assert.rejects(publishPages(dir, state, { owner: 'another', remote }, inspectPublic(dir, state).digest), /保護/);
+});
+
+test('ScholarKit updates older Pages markers only for the same owner', async t => {
+  const { dir, state, project } = minimal(t);
+  const remote = join(project, 'pages.git');
+  const git = (...args) => execFileSync('git', args, { cwd: project, encoding: 'utf8' }).trim();
+  git('init', '-q', '-b', 'main');
+  writeFileSync(join(project, '.website-pages'), 'obsidian-website-template/sample\n');
+  git('add', '.website-pages');
+  git('-c', 'user.name=test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'legacy');
+  git('clone', '-q', '--bare', '.', remote);
+  const { digest } = inspectPublic(dir, state);
+  await assert.rejects(publishPages(dir, state, { owner: 'other', remote }, digest), /保護/);
+  await publishPages(dir, state, { owner: 'sample', remote }, digest);
+  assert.equal(git('--git-dir=' + remote, 'show', 'main:.website-pages'), 'scholar-kit/sample');
 });
 
 test('never replace an existing unrelated site', async t => {

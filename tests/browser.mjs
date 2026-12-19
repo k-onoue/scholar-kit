@@ -23,7 +23,7 @@ async function checkFooter(page) {
   assert.ok(await author.isVisible());
   const line = await footer.locator('p').innerText();
   assert.equal(line.replace(/\s+/g, ' ').trim(),
-    `© ${copyrightYear} ${state.profile.web.name}, Powered by WebsiteCMS, a template by Keisuke Onoue.`);
+    `© ${copyrightYear} ${state.profile.web.name}, Powered by ScholarKit, a template by Keisuke Onoue.`);
   assert.ok(await footer.evaluate(el => el.scrollWidth <= el.clientWidth));
 }
 

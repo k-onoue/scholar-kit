@@ -25,7 +25,7 @@ ZIP には [LICENSE](../../LICENSE) と [NOTICE](../../NOTICE) を同梱しま�
 
 ```sh
 mkdir -p dist
-git archive --format=zip --prefix=obsidian-website-template/ -o dist/obsidian-website-template.zip HEAD
+git archive --format=zip --prefix=scholar-kit/ -o dist/scholar-kit.zip HEAD
 ```
 
 ZIP を別の場所に展開し、Setup.command、最小構成の Preview、サンプル記事と画像を入れた Export を確認します。`git archive` には追跡中のファイルが入るため、個人用に使っているプロジェクトをそのまま配布しないでください。

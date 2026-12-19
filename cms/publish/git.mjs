@@ -21,7 +21,7 @@ export function destination(url) {
 export async function publishPages(dir, state, target, digest) {
   const work = mkdtempSync(join(tmpdir(), 'website-pages-'));
   const { owner, remote } = target;
-  const label = 'obsidian-website-template/' + owner;
+  const label = 'scholar-kit/' + owner;
   // A launcher running inside another Git process may pass its repository
   // through the environment. Only the temporary work tree belongs here.
   const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
@@ -53,7 +53,9 @@ export async function publishPages(dir, state, target, digest) {
       check(heads.split('\n').length === 1 && heads.endsWith('\t' + main), '公開専用の空リポジトリが必要です。');
       await git('fetch', '--quiet', '--depth=1', remote, main);
       const list = (await git('ls-tree', '--name-only', 'FETCH_HEAD')).split('\n');
-      check(list.includes(marker) && await git('show', 'FETCH_HEAD:' + marker) === label,
+      // Upgrade the original template's marker only for the same Pages owner.
+      const previous = list.includes(marker) && await git('show', 'FETCH_HEAD:' + marker);
+      check(previous === label || previous === 'obsidian-website-template/' + owner,
         '既存のサイトを保護するため停止しました。このテンプレート専用の空リポジトリを使用してください。');
       await git('update-ref', main, 'FETCH_HEAD');
     }

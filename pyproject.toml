@@ -1,5 +1,5 @@
 [project]
-name = "obsidian-website-template"
+name = "scholar-kit"
 version = "0.0.1"
 description = "Python tooling for generating the curriculum vitae"
 license = "Apache-2.0"

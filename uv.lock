@@ -3,7 +3,7 @@ revision = 3
 requires-python = ">=3.12"
 
 [[package]]
-name = "obsidian-website-template"
+name = "scholar-kit"
 version = "0.0.1"
 source = { virtual = "." }
 dependencies = [

@@ -16,9 +16,9 @@
 
 ## フッターの表示とライセンス
 
-フッターには著作権の表示年と Profile の名前に続けて「Powered by WebsiteCMS, a template by Keisuke Onoue.」と表示します。作者名をクリックすると作者のサイトが開きます。文言やレイアウトは [Footer.svelte](../../site/src/lib/components/Footer.svelte) で変更できます。
+フッターには著作権の表示年と Profile の名前に続けて「Powered by ScholarKit, a template by Keisuke Onoue.」と表示します。作者名をクリックすると作者のサイトが開きます。文言やレイアウトは [Footer.svelte](../../site/src/lib/components/Footer.svelte) で変更できます。
 
-WebsiteCMS のコード、文書、見本の写真 5 枚は [Apache License 2.0](../../LICENSE) で提供します。自分で追加した記事や写真の利用条件は別途設定できます。作者リンクはテンプレートのデザインの一部です。再配布時の条件は [ライセンス第 4 条](https://www.apache.org/licenses/LICENSE-2.0) と [NOTICE](../../NOTICE) を確認してください。
+ScholarKit のコード、文書、見本の写真 5 枚は [Apache License 2.0](../../LICENSE) で提供します。自分で追加した記事や写真の利用条件は別途設定できます。作者リンクはテンプレートのデザインの一部です。再配布時の条件は [ライセンス第 4 条](https://www.apache.org/licenses/LICENSE-2.0) と [NOTICE](../../NOTICE) を確認してください。
 
 ## エージェントへの頼み方
 
