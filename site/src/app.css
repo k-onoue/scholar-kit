@@ -1,24 +1,16 @@
 :root {
-    --bg-color: #ffffff;
+    --bg-color: #e6e6e6;
     --text-color: #000000;
     --text-secondary: var(--text-color);
     --text-muted: var(--text-color);
-    --section-rule: #e4e4e4;
+    --section-rule: #c6c6c6;
     --accent-color: #1a73e8;
     --accent-hover: #1967d2;
     --secondary-bg: var(--bg-color);
-    --highlight-bg: #ededed;
-    --hover-bg: #f5f5f5;
+    --highlight-bg: #cfcfcf;
+    --hover-bg: #dadada;
     --focus-color: #666666;
     --social-icon-color: #5f6368;
-
-    /* Section colors from CVBg* in cv/templates/cv-template.tex.tpl. */
-    --about-bg: #fff4cf;
-    --news-bg: #edf1ff;
-    --posts-bg: #ffede5;
-    --publications-bg: #f0eaff;
-    --softwares-bg: #e5f3ea;
-    --links-bg: #f5efe7;
 
     --font-main: 'Hanken Grotesk', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
     --font-heading: var(--font-main);
@@ -46,12 +38,6 @@
     --highlight-bg: #303030;
     --hover-bg: #252525;
     --focus-color: #ededed;
-    --about-bg: transparent;
-    --news-bg: transparent;
-    --posts-bg: transparent;
-    --publications-bg: transparent;
-    --softwares-bg: transparent;
-    --links-bg: transparent;
     color-scheme: dark;
 }
 
@@ -413,10 +399,9 @@ h2 {
     align-items: start;
     padding: 16px 20px;
     margin-bottom: 12px;
-    transition: background-color 0.3s ease;
 }
 
-[data-theme="dark"] .home-sections > section:not(:last-child) {
+.home-sections > section:not(:last-child) {
     border-radius: 0;
     border-bottom: var(--border-thin);
 }
@@ -425,13 +410,6 @@ h2 {
     font-size: var(--font-size-subheading);
     margin: 0;
 }
-
-#about { background-color: var(--about-bg); }
-#news { background-color: var(--news-bg); }
-#posts { background-color: var(--posts-bg); }
-#publications { background-color: var(--publications-bg); }
-#softwares { background-color: var(--softwares-bg); }
-#links-section { background-color: var(--links-bg); }
 
 .about-copy p + p {
     margin-top: 10px;
