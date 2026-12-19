@@ -48,6 +48,19 @@ try {
     await page.waitForLoadState('networkidle');
     assert.equal(await page.title(), state.profile.web.name);
     assert.equal(await page.locator('#about').count(), 1);
+    const career = state.profile.web.career;
+    const groups = ['experience', 'education', 'awards', 'grants'];
+    for (const key of groups) {
+      const rows = career[key] ?? [];
+      const section = page.locator('#' + key);
+      assert.equal(await section.count(), Number(rows.length > 0));
+      assert.deepEqual(await section.locator('.item-title').allTextContents(), rows.map(r => r.title));
+      if (rows.length) assert.equal(await section.evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
+    }
+    const first = groups.find(key => career[key]?.length);
+    const jump = page.locator('header a').filter({ hasText: 'Background' });
+    assert.equal(await jump.count(), Number(!!first));
+    if (first) assert.equal(await jump.getAttribute('href'), '/#' + first);
     const carousel = page.locator('.image-carousel img');
     assert.equal(await carousel.count(), Number(state.groups.photos.length > 0));
     if (state.groups.photos.length) await carousel.evaluate(img => img.decode());

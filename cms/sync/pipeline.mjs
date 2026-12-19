@@ -170,7 +170,9 @@ export async function exportSite(state) {
       catch (err) { if (existsSync(old)) renameSync(old, dir); throw err; }
       rmSync(old, { recursive: true, force: true });
     } finally { rmSync(next, { recursive: true, force: true }); }
-    return { ...info, originalImages, photos: state.groups.photos.length, papers: state.groups.publications.length };
+    const career = Object.values(state.profile.web.career).flat()
+      .map(row => [row.period, row.title, row.organization].join(' · '));
+    return { ...info, originalImages, career, photos: state.groups.photos.length, papers: state.groups.publications.length };
   } finally { cleanup(tmp); }
 }
 

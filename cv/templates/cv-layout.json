@@ -35,5 +35,13 @@
   "presentations": {
     "heading": "ACADEMIC PRESENTATIONS (NON-ARCHIVAL)",
     "keyword": "non-archival"
+  },
+  "awards": {
+    "heading": "AWARDS",
+    "spacing": "7pt"
+  },
+  "grants": {
+    "heading": "GRANTS",
+    "spacing": "7pt"
   }
 }

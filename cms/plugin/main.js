@@ -200,7 +200,7 @@ class EditProfile extends Modal {
   onOpen() {
     const el = this.contentEl;
     this.setTitle('Profile');
-    el.createEl('p', { text: 'ホームに表示する名前と自己紹介です。保存後に Preview で確認できます。' });
+    el.createEl('p', { text: 'ホームに表示する名前と自己紹介です。経歴の編集と掲載設定は Profile.yaml から行えます。' });
     const form = el.createDiv({ cls: 'website-new' });
     const name = form.createEl('label', { text: 'Name' }).createEl('input', { attr: { type: 'text' } });
     const about = form.createEl('label', { text: 'About' }).createEl('textarea', { attr: { rows: '8' } });
@@ -231,7 +231,7 @@ class EditSource extends Modal {
     const el = this.contentEl;
     el.createEl('p', { text: this.path === BIB
       ? 'BibTeX の全エントリが公開対象です。'
-      : 'News と Softwares は published と homepage を両方 true にすると掲載できます。書き方は Guide を参照してください。' });
+      : '経歴は web: true の行が説明も含めて公開されます。News と Softwares は published と homepage を両方 true にすると掲載されます。' });
     const box = el.createEl('textarea', { cls: 'website-source', attr: { rows: '17', spellcheck: 'false' } });
     box.value = this.previous;
     const actions = el.createDiv({ cls: 'website-actions' });
@@ -282,6 +282,12 @@ class ExportReview extends Modal {
       : 'publish フォルダに書き出しました。インターネットには送信していません。' });
     if (this.publish) el.createEl('strong', { text: p.url });
     el.createEl('p', { text: '記事 ' + p.posts.length + ' 件　写真 ' + p.photos + ' 枚　業績 ' + p.papers + ' 件' });
+    if (p.career?.length) {
+      const rows = el.createEl('details');
+      rows.open = this.publish;
+      rows.createEl('summary', { text: '公開する経歴 ' + p.career.length + ' 件' });
+      for (const item of p.career) rows.createEl('div', { text: item });
+    }
     for (const slug of p.posts) el.createEl('div', { text: '/blog/' + slug + '/' });
     if (p.originalImages.length) {
       el.createEl('p', { cls: 'mod-warning', text: '変換できない画像には撮影場所などの情報が残ります。' });

@@ -17,15 +17,8 @@
 
 `npm run website:check` は同期予定を表示します。`npm run website:sync` は原本の YAML と BibTeX の整形を伴う開発用のコマンドです。CV を設定しているときは PDF の生成環境も使います。
 
-## 配布用 ZIP
+## Git からの導入確認
 
-ZIP には [LICENSE](../../LICENSE) と [NOTICE](../../NOTICE) を同梱します。サイトを書き出すと `LICENSE.txt` と `NOTICE.txt` が生成され、Vite が同梱したライブラリのライセンスを `THIRD-PARTY-NOTICES.txt` にまとめます。
+テンプレートの変更をコミットしたら、別の場所に `git clone` したコピーで [セットアップ](installation.md) を試します。最小構成の Preview、経歴・記事・写真を含めた Export、CV 専用の情報が配信先に入っていないことを確認します。
 
-個人用の変更を加える前のテンプレートで、`git ls-files` と `git diff --check` を確認します。配布する変更をコミットしてから実行します。
-
-```sh
-mkdir -p dist
-git archive --format=zip --prefix=scholar-kit/ -o dist/scholar-kit.zip HEAD
-```
-
-ZIP を別の場所に展開し、Setup.command、最小構成の Preview、サンプル記事と画像を入れた Export を確認します。`git archive` には追跡中のファイルが入るため、個人用に使っているプロジェクトをそのまま配布しないでください。
+リポジトリには [LICENSE](../../LICENSE) と [NOTICE](../../NOTICE) を含めます。サイトを書き出すと `LICENSE.txt` と `NOTICE.txt` が生成され、Vite が同梱したライブラリのライセンスを `THIRD-PARTY-NOTICES.txt` にまとめます。公開先には生成したサイトだけを送信します。

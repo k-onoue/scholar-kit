@@ -5,10 +5,8 @@
 \usepackage{fontawesome5}
 \usepackage{xcolor}
 \usepackage{graphicx}
-\usepackage{tikz}
 \usepackage{enumitem}
 \usepackage{etoolbox}
-\usepackage{mdframed}
 \usepackage{needspace}
 \usepackage{ragged2e}
 \usepackage[normalem]{ulem}
@@ -28,21 +26,8 @@
   label={\raisebox{0.4pt}{\scriptsize\textbullet}}
 }
 
-% Keep all text black; section backgrounds carry the color.
-\colorlet{CVHeading}{black}
-\colorlet{CVTitle}{black}
-\colorlet{CVBody}{black}
-\colorlet{CVSecondary}{black}
-\colorlet{CVMuted}{black}
-\colorlet{CVVenue}{black}
-
-% Soft, Figma-inspired panels, kept light for small text and printing.
-\definecolor{CVBgResearch}{HTML}{FFF4CF}
-\definecolor{CVBgEducation}{HTML}{EDF1FF}
-\definecolor{CVBgExperience}{HTML}{FFEDE5}
-\definecolor{CVBgPublications}{HTML}{F0EAFF}
-\definecolor{CVBgPresentations}{HTML}{E5F3EA}
-\definecolor{CVBgLanguages}{HTML}{F5EFE7}
+% Monochrome text and rules, with the paper left unpainted.
+\colorlet{CVRule}{black!35}
 
 % Use fixed weights so XeLaTeX embeds true regular, bold and italic faces.
 \setmainfont[
@@ -70,11 +55,11 @@
 \newcommand{\cvfont}{\normalfont}
 
 % Shared type scale: body, group headings, section headings, and name.
-\newcommand{\cvbodysize}{\fontsize{8.5}{11}\selectfont}
-\newcommand{\cvitemtitlesize}{\fontsize{8.5}{11}\selectfont}
+\newcommand{\cvbodysize}{\fontsize{9.5}{12.5}\selectfont}
+\newcommand{\cvitemtitlesize}{\fontsize{9.5}{12.5}\selectfont}
 \newcommand{\cvgroupsize}{\fontsize{10}{12}\selectfont}
 \newcommand{\cvsectionsize}{\fontsize{12}{14}\selectfont}
-\newcommand{\cvnamesize}{\fontsize{19}{21}\selectfont}
+\newcommand{\cvnamesize}{\fontsize{22}{25}\selectfont}
 
 % Research Interest and all entry details share this body font.
 % Entry titles remain separately styled so they can be adjusted independently.
@@ -88,63 +73,37 @@
 \newlength{\CVPublicationSpacing}
 \setlength{\CVPublicationSpacing}{7pt}
 
-\newcommand{\sectionfont}{\cvfont\cvsectionsize\bfseries\color{CVHeading}}
-\newcommand{\majorsectionfont}{\sectionfont}
-\newcommand{\contactfont}{\cvfont\cvbodysize\color{CVSecondary}}
+\newcommand{\sectionfont}{\cvfont\cvsectionsize\bfseries}
+\newcommand{\contactfont}{\cvfont\cvbodysize}
 \newcommand{\contactheadingfont}{\sectionfont}
 \newcommand{\cvcontacticon}[2]{%
   \href{#1}{{\cvfont\fontsize{11}{13}\selectfont\makebox[14pt][c]{#2}}}%
 }
-\newsavebox{\CVContactBox}
-\newlength{\CVHeaderSpace}
-\newcommand{\cvnamefont}{\cvfont\cvnamesize\bfseries\color{CVHeading}\addfontfeatures{LetterSpace=-1}}
-\newcommand{\cvidentityfont}{\cvfont\cvbodysize\color{CVMuted}}
+\newcommand{\cvnamefont}{\cvfont\cvnamesize\bfseries\addfontfeatures{LetterSpace=-1}}
+\newcommand{\cvidentityfont}{\cvfont\cvbodysize}
 
-\newcommand{\cvdatefont}{\cvfont\cvbodysize\color{CVMuted}}
-\newcommand{\cvtitlefont}{\cvfont\cvitemtitlesize\bfseries\color{CVTitle}}
-\newcommand{\cvorgfont}{\cvbodyfont\itshape\color{CVVenue}}
-\newcommand{\cvdescfont}{\cvbodyfont\color{CVBody}}
+\newcommand{\cvdatefont}{\cvfont\cvbodysize}
+\newcommand{\cvtitlefont}{\cvfont\cvitemtitlesize\bfseries}
+\newcommand{\cvorgfont}{\cvbodyfont\itshape}
+\newcommand{\cvdescfont}{\cvbodyfont}
 
-\newcommand{\cvmetaemph}{\cvfont\cvbodysize\itshape\color{CVMuted}}
-\newcommand{\cvmetabold}{\cvfont\cvbodysize\bfseries\color{CVMuted}}
+\newcommand{\cvmetaemph}{\cvfont\cvbodysize\itshape}
+\newcommand{\cvmetabold}{\cvfont\cvbodysize\bfseries}
 
-\newcommand{\cvgroupfont}{\cvfont\cvgroupsize\bfseries\color{CVHeading}}
+\newcommand{\cvgroupfont}{\cvfont\cvgroupsize\bfseries}
 \newcommand{\cvpubtitlefont}{\cvtitlefont}
-\newcommand{\cvpubauthorsfont}{\cvbodyfont\color{CVSecondary}}
-\newcommand{\cvpubvenuefont}{\cvbodyfont\itshape\color{CVVenue}}
-\newcommand{\cvpubdetailsfont}{\cvbodyfont\color{CVMuted}}
+\newcommand{\cvpubauthorsfont}{\cvbodyfont}
+\newcommand{\cvpubvenuefont}{\cvbodyfont\itshape}
+\newcommand{\cvpubdetailsfont}{\cvbodyfont}
 
-\newcommand{\cvsectionheading}[1]{%
-  \Needspace{4\baselineskip}%
-  \noindent{\sectionfont #1\par}%
-  \vspace{7pt}%
-}
-
-\newmdenv[
-  skipabove=0pt,
-  skipbelow=15pt,
-  leftmargin=0pt,
-  rightmargin=0pt,
-  innerleftmargin=16.2pt, % Preserve the content inset without the former 1.2pt rule.
-  innerrightmargin=12pt,
-  innertopmargin=8pt,
-  innerbottommargin=8pt,
-  splittopskip=4pt,
-  splitbottomskip=4pt,
-  linewidth=0pt,
-  topline=false,
-  rightline=false,
-  bottomline=false,
-  leftline=false
-]{cvsectionblock}
-
-\newenvironment{cvsection}[2]{%
-  \Needspace{9\baselineskip}% Keep the heading and the first entry together.
-  \begin{cvsectionblock}[backgroundcolor=#1]
-    \cvsectionheading{#2}%
-}{%
-  \end{cvsectionblock}
-}
+\newenvironment{cvsection}[1]{%
+  \par\addvspace{17pt}%
+  \Needspace{5\baselineskip}%
+  {\sectionfont #1\par}%
+  \nobreak\vspace{3pt}%
+  {\color{CVRule}\hrule height 0.4pt}%
+  \nobreak\vspace{7pt}%
+}{\par}
 
 \newenvironment{cvcontentcolumn}{%
   \par
@@ -163,8 +122,6 @@
     \setlength{\parsep}{0pt}%
     \setlength{\itemsep}{0pt}%
   }%
-  % Start the line before applying color, so the top-aligned date box uses
-  % the first text baseline rather than a leading color special.
   \item[{\makebox[\CVDateWidth][l]{\parbox[t]{\CVDateWidth}{\RaggedRight\leavevmode{\cvdatefont #2}}}}]%
     \RaggedRight
     {\cvtitlefont #3\par}%
@@ -194,64 +151,40 @@
   \vspace{5pt}%
 }
 
-\newcommand{\placednode}[4]{%
-  \node[anchor=north west, inner sep=0pt] at
-    ([xshift=#1,yshift=-#2]current page.north west)
-    {\begin{minipage}[t]{#3}#4\end{minipage}};%
-}
-
 \begin{document}
-\thispagestyle{empty}
 
-\begin{lrbox}{\CVContactBox}%
-  \begin{minipage}[t]{235pt}
-    \raggedright
-@@CONTACT_BLOCK@@
-  \end{minipage}%
-\end{lrbox}
-% Grow the header clearance automatically when contact URLs wrap.
-\setlength{\CVHeaderSpace}{\dimexpr\ht\CVContactBox+\dp\CVContactBox\relax}
-\ifdim\CVHeaderSpace<103pt
-  \setlength{\CVHeaderSpace}{103pt}
-\fi
-
-\begin{tikzpicture}[remember picture,overlay]
-  \node[anchor=north west, inner sep=0pt] at
-    ([xshift=46.92pt,yshift=-25.56pt]current page.north west)
-    {\usebox{\CVContactBox}};
-
-  \IfFileExists{profile.pdf}{%
-    \node[anchor=north west, inner sep=0pt] at
-      ([xshift=448pt,yshift=-28.7pt]current page.north west)
-      {\includegraphics[width=84pt,height=112pt,keepaspectratio]{@@PHOTO_PATH@@}};
-  }{}
-
-  \placednode{191.29pt}{85.2pt}{242.6pt}{%
+% Keep the header in the normal flow so wrapped names and addresses add height.
+\newlength{\CVIdentityWidth}
+\IfFileExists{@@PHOTO_PATH@@}{\setlength{\CVIdentityWidth}{0.41\linewidth}}{\setlength{\CVIdentityWidth}{0.54\linewidth}}
+\noindent
+\begin{minipage}[t]{\CVIdentityWidth}
+  \vspace{0pt}\raggedright
 @@IDENTITY_BLOCK@@
-  }
-\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\linewidth}
+  \vspace{0pt}\raggedleft
+@@CONTACT_BLOCK@@
+\end{minipage}%
+\IfFileExists{@@PHOTO_PATH@@}{%
+  \hfill\begin{minipage}[t]{0.16\linewidth}
+    \vspace{0pt}\raggedleft
+    \includegraphics[width=\linewidth,height=108pt,keepaspectratio]{@@PHOTO_PATH@@}
+  \end{minipage}%
+}{}\par
 
-\vspace*{\CVHeaderSpace}
-
-\begin{cvsection}{CVBgResearch}{@@PROFILE_HEADING@@}
 @@PROFILE_BLOCK@@
-\end{cvsection}
 
-\begin{cvsection}{CVBgEducation}{@@EDUCATION_HEADING@@}
-@@EDUCATION_ENTRIES@@
-\end{cvsection}
+@@EXPERIENCE_BLOCK@@
 
-\begin{cvsection}{CVBgExperience}{@@WORK_HEADING@@}
-@@WORK_ENTRIES@@
-\end{cvsection}
+@@EDUCATION_BLOCK@@
 
-\begin{cvsection}{CVBgPublications}{@@PUBLICATIONS_HEADING@@}
+@@AWARDS_BLOCK@@
+
+@@GRANTS_BLOCK@@
+
 @@PUBLICATIONS_BLOCK@@
-\end{cvsection}
 
-\begin{cvsection}{CVBgPresentations}{@@PRESENTATIONS_HEADING@@}
 @@PRESENTATIONS_BLOCK@@
-\end{cvsection}
 
 @@LANGUAGES_BLOCK@@
 

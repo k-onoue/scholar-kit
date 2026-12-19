@@ -120,6 +120,10 @@ test('a vault without settings keeps the fixed homepage order and public profile
     'photos',
     'about',
     'news',
+    'experience',
+    'education',
+    'awards',
+    'grants',
     'posts',
     'publications',
     'softwares',
@@ -129,6 +133,62 @@ test('a vault without settings keeps the fixed homepage order and public profile
   assert.equal(home.about, 'Bio');
   assert.equal(home.links[0].id, 'github');
 });
+test('only opted-in career rows reach the homepage, with no contact or CV-only details', (t) => {
+  const { read, profile } = fixture(t);
+  const homepage = files => JSON.parse(files.get('site/content/home.json'));
+  assert.deepEqual(homepage(compile(read())).career, {});
+  profile(({ cv }) => {
+    cv.education[0].web = true;
+    cv.experience[0].web = false;
+    cv.awards = [
+      { title: 'Best Poster', organization: 'Society', period: 2026, web: true },
+      { title: 'Internal Award', organization: 'Lab', period: 2025 },
+    ];
+    cv.grants = [{ title: 'Travel & Training', organization: 'Council', period: '2024–2025',
+      description: ['Travel to **Kyoto**'], web: true }];
+  });
+  const files = compile(read());
+  const { career } = homepage(files);
+  assert.equal(career.education[0].title, 'PhD student');
+  assert.equal(career.education[0].organization, 'Test & School');
+  assert.deepEqual(career.awards, [{ title: 'Best Poster', organization: 'Society', period: '2026', description: [] }]);
+  assert.deepEqual(career.grants[0].description, ['Travel to **Kyoto**']);
+  assert.equal(career.experience, undefined);
+  assert.doesNotMatch(json(homepage(files)), /Internal Award|Intern|private|@example|Private/);
+  const cv = parse(files.get(cvPath));
+  assert.equal(cv.awards.entries.length, 2);
+  assert.equal(cv.grants.entries[0].title, 'Travel \\& Training');
+  assert.deepEqual(cv.grants.entries[0].description.bullets, ['Travel to \\textbf{Kyoto}']);
+});
+
+test('optional career lists can be removed without creating empty web sections', t => {
+  const { read, profile } = fixture(t);
+  profile(({ cv }) => {
+    delete cv.education;
+    delete cv.experience;
+    cv.awards = [];
+    cv.grants = [];
+  });
+  const files = compile(read());
+  assert.deepEqual(JSON.parse(files.get('site/content/home.json')).career, {});
+  const cv = parse(files.get(cvPath));
+  for (const key of ['education', 'work_experience', 'awards', 'grants']) assert.deepEqual(cv[key].entries, []);
+});
+
+test('invalid disclosure flags and private text in public career rows are rejected', t => {
+  const { read, profile } = fixture(t);
+  for (const edit of [
+    cv => { cv.experience[0].web = 'false'; },
+    cv => { cv.awards = null; },
+    cv => { cv.grants = [{ title: 'Fund', period: '2024' }]; },
+    cv => { cv.education[0].web = true; cv.education[0].description = ['private@example.org']; },
+    cv => { cv.experience[0].web = true; cv.experience[0].organization = 'file:///private'; },
+  ]) {
+    profile(p => edit(p.cv));
+    assert.throws(() => compile(read()), /Profile\.yaml/);
+  }
+});
+
 test('email stays in the CV and cannot be published through links, text or BibTeX', (t) => {
   const { read, profile, fields } = fixture(t);
   const state = read();
@@ -454,6 +514,8 @@ test('YAML with inline Markdown drives the CV, only explicit public fields reach
     'profile',
     'education',
     'work_experience',
+    'awards',
+    'grants',
     'publications',
     'presentations',
     'languages',

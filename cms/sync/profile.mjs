@@ -68,20 +68,31 @@ function list(value, key) {
   return value;
 }
 
-function entries(value, role, style) {
-  const rows = list(value, role);
-  return rows.map((row, index) => {
-    const key = role + '[' + index + ']';
-    fields(row, key, 'organization period ' + role, ['description']);
-    const items = list(row.description ?? [], key + '.description').map((s) => tex(text(s, key)));
+// A CV row is private unless the author explicitly marks it for the website.
+function entries(value, section, role, style) {
+  const rows = list(value, 'cv.' + section);
+  const web = [];
+  const cv = rows.map((row, index) => {
+    const key = 'cv.' + section + '[' + index + ']';
+    fields(row, key, 'organization period ' + role, ['description', 'web']);
+    check(row.web === undefined || typeof row.web === 'boolean', profilePath + ' — check ' + key + '.web.');
+    const period = text(Number.isInteger(row.period) ? String(row.period) : row.period, key + '.period');
+    const title = text(row[role], key + '.' + role);
+    const organization = text(row.organization, key + '.organization');
+    const notes = list(row.description ?? [], key + '.description').map(s => text(s, key + '.description'));
+    const items = notes.map(tex);
+    if (row.web === true) {
+      web.push({ period, title, organization, description: notes });
+    }
     return {
       spacing: index === rows.length - 1 ? '0pt' : style.spacing,
-      date: escape(text(row.period, key + '.period').replace(/[–—]/g, '--')),
-      title: escape(text(row[role], key + '.' + role)),
-      organization: escape(text(row.organization, key + '.organization')),
+      date: escape(period.replace(/[–—]/g, '--')),
+      title: escape(title),
+      organization: escape(organization),
       description: items.length ? { bullets: items } : '',
     };
   });
+  return { web, cv: { heading: style.heading, entries: cv } };
 }
 
 function channels(rows) {
@@ -111,9 +122,11 @@ export function readProfile(project, value) {
   check(!/[<>{}\n]/.test(name), profilePath + ' — check your public name.');
   const about = text(value.about, 'about');
   const links = channels(value.links === undefined ? [] : value.links);
-  if (value.cv === undefined) return { web: { name, about, links: links.web } };
+  const web = { name, about, links: links.web, career: {} };
+  if (value.cv === undefined) return { web };
   const layout = JSON.parse(readFileSync(join(project, 'cv/templates/cv-layout.json'), 'utf8'));
-  const data = fields(value.cv, 'cv', 'contact research_interest education experience languages');
+  const data = fields(value.cv, 'cv', 'contact research_interest languages',
+    ['experience', 'education', 'awards', 'grants']);
   const contact = fields(data.contact, 'cv.contact', 'title address email website');
   const mail = text(contact.email, 'cv.contact.email', true);
   check(
@@ -128,6 +141,19 @@ export function readProfile(project, value) {
     fields(row, key, 'name level');
     return { name: escape(text(row.name, key)), level: escape(text(row.level, key)) };
   });
+
+  const career = {};
+  for (const [section, role, target] of [
+    ['education', 'degree', 'education'],
+    ['experience', 'position', 'work_experience'],
+    ['awards', 'title', 'awards'],
+    ['grants', 'title', 'grants'],
+  ]) {
+    const rows = data[section] === undefined ? [] : data[section];
+    const group = entries(rows, section, role, layout[target]);
+    if (group.web.length) web.career[section] = group.web;
+    career[target] = group.cv;
+  }
 
   const cv = {
     contact: {
@@ -146,14 +172,7 @@ export function readProfile(project, value) {
       heading: layout.profile,
       paragraphs: text(data.research_interest, 'cv.research_interest').split(/\n\s*\n/).map(tex),
     },
-    education: {
-      heading: layout.education.heading,
-      entries: entries(data.education, 'degree', layout.education),
-    },
-    work_experience: {
-      heading: layout.work_experience.heading,
-      entries: entries(data.experience, 'position', layout.work_experience),
-    },
+    ...career,
     publications: {
       heading: layout.publications.heading,
       highlight_author: name,
@@ -164,7 +183,7 @@ export function readProfile(project, value) {
   };
   // Keep the web projection deliberately small. Never spread a CV object into home.json.
   return {
-    web: { name, about, links: links.web },
+    web,
     yaml:
       '# Generated from Obsidian Profile.yaml. Edit the source in Obsidian.\n' +
       stringify(cv, { lineWidth: 0, compat: 'yaml-1.1' }),

@@ -5,11 +5,13 @@
     import FontSizeControl from "./FontSizeControl.svelte";
 
     import { clockOffsetHours } from "$content/generated/settings.json";
-    import { sections } from "$content/generated/profile.json";
+    import { career, sections } from "$content/generated/profile.json";
     import home from "$content/home.json";
 
+    const background = sections.find((/** @type {string} */ key) => Object.hasOwn(career, key));
     const items = [
         { label: "News", hash: "#news" },
+        ...(background ? [{ label: "Background", hash: "#" + background }] : []),
         { label: "Posts", hash: "#posts" },
         { label: "Publications", hash: "#publications" },
         { label: "Softwares", hash: "#softwares" },

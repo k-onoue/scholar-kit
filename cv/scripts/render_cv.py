@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-import re
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -112,6 +111,8 @@ def render_contact(contact: dict[str, Any]) -> str:
             )
         contact_lines.append(r"\vspace{3pt}" + r"\hspace{8pt}".join(rendered_links))
 
+    if not contact_lines:
+        return ""
     lines = "\n".join(f"  {line}\\par" for line in contact_lines)
     return "\n".join(
         [
@@ -125,21 +126,9 @@ def render_contact(contact: dict[str, Any]) -> str:
 
 
 def render_identity(identity: dict[str, Any]) -> str:
-    blocks = [
-        r"\makebox[242.6pt][r]{%",
-        r"  {\cvnamefont " + clean(identity.get("name")) + r"}}\par",
-    ]
-    for index, line in enumerate(identity.get("lines", [])):
-        spacing = "5.4pt" if index == 0 else "4.8pt"
-        blocks.extend(
-            [
-                rf"\vspace{{{spacing}}}",
-                r"\makebox[242.6pt][r]{%",
-                r"  {\cvidentityfont "
-                + clean(line)
-                + r"}}\par",
-            ]
-        )
+    blocks = [r"{\cvnamefont " + clean(identity.get("name")) + r"\par}"]
+    for line in identity.get("lines", []):
+        blocks.append(r"\vspace{4pt}{\cvidentityfont " + clean(line) + r"\par}")
     return "\n".join(blocks)
 
 
@@ -357,7 +346,7 @@ def render_languages(languages: dict[str, Any]) -> str:
         return ""
     return "\n".join(
         [
-            rf"\begin{{cvsection}}{{CVBgLanguages}}{{{clean(languages['heading'])}}}",
+            rf"\begin{{cvsection}}{{{clean(languages['heading'])}}}",
             r"  \begin{cvcontentcolumn}",
             r"  {\cvdescfont",
             *(
@@ -371,31 +360,42 @@ def render_languages(languages: dict[str, Any]) -> str:
     )
 
 
+def render_section(section: dict[str, Any], body: str) -> str:
+    if not body.strip():
+        return ""
+    return "\n".join([
+        rf"\begin{{cvsection}}{{{clean(section.get('heading'))}}}",
+        indented(body),
+        r"\end{cvsection}",
+    ])
+
+
+def render_history(section: dict[str, Any]) -> str:
+    return render_section(section, render_entries(section.get("entries", [])))
+
+
 def build_replacements(
     data: dict[str, Any], bibliography: BibliographyData
 ) -> dict[str, str]:
+    profile = data["profile"]
+    publications = data["publications"]
+    presentations = data["presentations"]
     return {
         "CONTACT_BLOCK": indented(render_contact(data["contact"])),
         "PHOTO_PATH": clean(data["identity"].get("photo")),
         "IDENTITY_BLOCK": indented(render_identity(data["identity"])),
-        "PROFILE_HEADING": clean(data["profile"].get("heading")),
-        "PROFILE_BLOCK": indented(
-            render_paragraph_font_block(r"\cvdescfont", data["profile"].get("paragraphs", []))
+        "PROFILE_BLOCK": render_section(
+            profile, render_paragraph_font_block(r"\cvdescfont", profile.get("paragraphs", []))
         ),
-        "EDUCATION_HEADING": clean(data["education"].get("heading")),
-        "EDUCATION_ENTRIES": indented(render_entries(data["education"].get("entries", [])), 4),
-        "WORK_HEADING": clean(data["work_experience"].get("heading")),
-        "WORK_ENTRIES": indented(render_entries(data["work_experience"].get("entries", [])), 4),
-        "PUBLICATIONS_HEADING": clean(data["publications"].get("heading")),
-        "PUBLICATIONS_BLOCK": indented(
-            render_publications(data["publications"], bibliography, data["presentations"]["keyword"].lower()), 4
+        "EXPERIENCE_BLOCK": render_history(data["work_experience"]),
+        "EDUCATION_BLOCK": render_history(data["education"]),
+        "AWARDS_BLOCK": render_history(data.get("awards", {})),
+        "GRANTS_BLOCK": render_history(data.get("grants", {})),
+        "PUBLICATIONS_BLOCK": render_section(
+            publications, render_publications(publications, bibliography, presentations["keyword"].lower())
         ),
-        "PRESENTATIONS_HEADING": clean(data["presentations"].get("heading")),
-        "PRESENTATIONS_BLOCK": indented(
-            render_presentations(
-                data["presentations"], data["publications"], bibliography
-            ),
-            4,
+        "PRESENTATIONS_BLOCK": render_section(
+            presentations, render_presentations(presentations, publications, bibliography)
         ),
         "LANGUAGES_BLOCK": render_languages(data["languages"]),
     }
@@ -410,10 +410,6 @@ def render(
 
     tex = template
     values = build_replacements(data, bibliography)
-    for marker in ("EDUCATION_ENTRIES", "WORK_ENTRIES", "PUBLICATIONS_BLOCK", "PRESENTATIONS_BLOCK"):
-        if not values[marker].strip():
-            section = r"\\begin\{cvsection\}[^\n]*\n@@" + marker + r"@@\n\\end\{cvsection\}\n?"
-            tex = re.sub(section, "", tex)
     for marker, replacement in values.items():
         tex = tex.replace(f"@@{marker}@@", replacement)
 

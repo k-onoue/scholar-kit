@@ -7,6 +7,7 @@
 | 変えたいもの | 編集場所 |
 | --- | --- |
 | 名前、自己紹介 | Admin → Profile |
+| 職歴、学歴、受賞歴、研究助成 | Admin → Profile.yaml の [経歴](guide.md#経歴を編集する)。公開する行だけ `web: true` を指定 |
 | お知らせ、ソフトウェア、リンク | Admin → Profile.yaml。[記入例](../../examples/Profile-with-CV.yaml) の必要な行だけを参考にする |
 | ブラウザのアイコン | [favicon.png](../favicon.png) を正方形の PNG に差し替える |
 | 公開先、時計、著作権表示 | [config/site.yaml](../../config/site.yaml)。日本時間を表示するなら `clockOffsetHours` を `9` にする。`copyrightYear` は既定で今年 |

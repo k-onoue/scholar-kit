@@ -26,10 +26,28 @@ cv:
     - organization: Example University
       period: 2021–2025
       degree: BSc in Geography
+      web: true
   experience:
     - organization: Example University
       period: 2025–Present
       position: Research Assistant
+      web: true
+    - organization: Example City Archive
+      period: 2024
+      position: Summer Intern
+      web: false
+  awards:
+    - period: 2025
+      title: Undergraduate Thesis Prize
+      organization: Example University
+      web: true
+  grants:
+    - period: 2025–2026
+      title: Early Career Research Grant
+      organization: Example Geography Foundation
+      description:
+        - "Project: How readers navigate historical city maps"
+      web: true
   languages:
     - name: English
       level: Native

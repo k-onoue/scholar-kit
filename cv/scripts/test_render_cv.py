@@ -7,6 +7,7 @@ from render_cv import (
     publication_from_bib,
     render_contact,
     render_contact_url,
+    render_history,
     render_languages,
     render_presentations,
     render_publication,
@@ -219,6 +220,19 @@ class PublicationYearsTest(unittest.TestCase):
 
 
 class OptionalSectionsTest(unittest.TestCase):
+    def test_no_empty_headings(self):
+        self.assertEqual(render_history({"heading": "GRANTS", "entries": []}), "")
+        self.assertEqual(render_contact({"heading": "CONTACT", "email": ""}), "")
+
+    def test_awards_and_grants_use_unfilled_sections(self):
+        for heading in ("AWARDS", "GRANTS"):
+            result = render_history({"heading": heading, "entries": [
+                {"title": "Example", "date": "2025", "organization": "Council"}
+            ]})
+            self.assertTrue(result.startswith(r"\begin{cvsection}{" + heading + "}"))
+            self.assertIn("Example", result)
+            self.assertIn("2025", result)
+
     def test_empty(self):
         self.assertEqual(render_publications({}, BibliographyData()), "")
         self.assertEqual(render_presentations({}, {}, BibliographyData()), "")
@@ -282,7 +296,7 @@ class LanguagePanelTest(unittest.TestCase):
         rendered = render_languages(
             {"heading": "LANGUAGES", "items": [{"name": "Japanese", "level": "Native"}]}
         )
-        self.assertTrue(rendered.startswith(r"\begin{cvsection}{CVBgLanguages}{LANGUAGES}"))
+        self.assertTrue(rendered.startswith(r"\begin{cvsection}{LANGUAGES}"))
         self.assertTrue(rendered.endswith(r"\end{cvsection}"))
 
     def test_languages_use_content_column_and_bold_names(self):

@@ -25,7 +25,7 @@ flowchart TD
 | --- | --- |
 | [WebsiteCMS/AGENTS](agent-instructions.md) | 操作ガイド、設計、エージェントへの指示。公開ファイルには含めない |
 | [WebsiteCMS/Admin.md](../Admin.md) | 管理ノート。ボタンは専用プラグイン、チェックボックスは Bases が表示する |
-| [WebsiteCMS/Profile.yaml](../Profile.yaml) | 名前と自己紹介。必要に応じて News、Links、CV、Softwares を加える |
+| [WebsiteCMS/Profile.yaml](../Profile.yaml) | 名前と自己紹介、News、Links、CV、Softwares。職歴・学歴・受賞歴・研究助成は行ごとにホームへの掲載を指定 |
 | [WebsiteCMS/Articles](../Articles/) | 記事の Markdown と `images/記事ファイル名/` に置く画像 |
 | [WebsiteCMS/Photos](../Photos/)・[publications.bib](../publications.bib) | ホーム用の写真と業績。全件が掲載対象 |
 | [config/site.yaml](../../config/site.yaml) | 公開 URL、時計、著作権表示の年、解析の設定 |

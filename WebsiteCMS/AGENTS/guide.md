@@ -9,6 +9,35 @@
 3. **Export** を押すと配信用フォルダができます。Open folder で中身を確認できます。別のサービスで公開する場合はこの中身だけを渡してください。
 4. GitHub Pages に公開する場合は下の「公開する」を参照してください。
 
+## 経歴を編集する
+
+Admin → **Profile.yaml** から `cv` の一覧を編集します。最初に入っている経歴は架空の見本です。表示する順に上から並べます。
+
+| ホームと CV の見出し | 一覧 | 項目名 |
+| --- | --- | --- |
+| Experience（職歴） | `experience` | `position` に役職 |
+| Education（学歴） | `education` | `degree` に学位・課程 |
+| Awards（受賞歴） | `awards` | `title` に賞名 |
+| Grants（研究助成） | `grants` | `title` に助成名 |
+
+すべての項目に `period`（年または期間）と `organization`（所属先・授与団体・助成機関）を入力します。論文題目や研究課題などの補足は `description` に箇条書きで追加できます。
+
+```yaml
+  grants:
+    - period: 2025–2026
+      title: Graduate Research Grant
+      organization: Example Education Foundation
+      description:
+        - "Project: Drawing the neighborhood from memory"
+      web: true
+```
+
+- `web: true` の行は説明も含めてホームと CV の両方に載ります。ホームの **Background** から最初の経歴に移動できます。
+- `web: false` または指定なしで CV のみに残せます。両方から消す場合は行を削除し、空の一覧には `[]` を使います。
+- ホームには CV の連絡先、研究関心、言語、PDF は出ません。経歴がすべて非公開なら Background も表示されません。
+
+**Preview** でホームを確認します。PDF の作成には [CV の準備](options.md#CV%20を%20PDF%20にする) が必要です。
+
 ## 見本の写真と記事を差し替える
 
 初期状態では、ホームの写真 3 枚と、写真 2 枚を載せた [[Articles/20251018_riverside|秋の川辺で見つけたもの]] が公開対象です。**Preview** でホームを開き、Posts から記事を読めます。

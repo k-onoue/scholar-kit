@@ -154,9 +154,15 @@ export function compile(state, previewSlug, originals = []) {
     name: publicText(profile.web.name, profilePath + ' name'),
     about: publicText(profile.web.about, profilePath + ' about'),
     links: profile.web.links,
+    career: profile.web.career,
   };
   check(!/\]\((?!https?:\/\/|#|\/(?!\/))/.test(home.about), 'About のリンクを確認してください');
   for (const link of home.links) publicText(link.label, profilePath + ' links');
+  for (const [section, entries] of Object.entries(home.career)) {
+    for (const { period, title, organization, description } of entries) {
+      for (const field of [period, title, organization, ...description]) publicText(field, profilePath + ' cv.' + section);
+    }
+  }
   publicData(home, groups);
   const files = new Map(),
     news = [],

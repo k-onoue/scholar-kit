@@ -1,7 +1,10 @@
 import { readFileSync, readdirSync, lstatSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const sections = ['photos', 'about', 'news', 'posts', 'publications', 'softwares', 'links'];
+export const sections = [
+  'photos', 'about', 'news', 'experience', 'education', 'awards', 'grants',
+  'posts', 'publications', 'softwares', 'links',
+];
 export const requireValue = (ok, message) => {
   if (!ok) throw Error(message);
 };

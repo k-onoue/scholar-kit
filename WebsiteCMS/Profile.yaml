@@ -1,8 +1,59 @@
 name: Your Name
 about: |
-  Welcome! I study how people learn and share knowledge.
-  I use this site to write about my work and the things I am learning.
+  I study how students learn to read maps. My research explores what happens
+  when students draw a familiar place from memory before seeing it on a map.
 
 news: []
 links: []
+
+# Fictional examples. Only entries marked web: true appear on the website.
+cv:
+  contact:
+    title:
+      - PhD Candidate in Learning Sciences
+    address: []
+    email: ""
+    website: ""
+  research_interest: |
+    Spatial reasoning, sketch maps, and the design of geography lessons.
+  experience:
+    - period: 2024–Present
+      position: Research Assistant
+      organization: Spatial Learning Lab, Example University
+      description:
+        - I design classroom studies with local geography teachers.
+      web: true
+    - period: 2022–2024
+      position: Teaching Assistant
+      organization: Department of Geography, Example University
+      web: true
+  education:
+    - period: 2024–Present
+      degree: PhD Candidate in Learning Sciences
+      organization: Example University
+      web: true
+    - period: 2022–2024
+      degree: MSc in Geography
+      organization: Example University
+      description:
+        - "Thesis: How children remember routes to school"
+      web: true
+    - period: 2018–2022
+      degree: BSc in Geography
+      organization: Example University
+      web: true
+  awards:
+    - period: 2025
+      title: Best Student Paper Award
+      organization: Example Conference on Spatial Learning
+      web: true
+  grants:
+    - period: 2025–2026
+      title: Graduate Research Grant
+      organization: Example Education Foundation
+      description:
+        - "Project: Drawing the neighborhood from memory"
+      web: true
+  languages: []
+
 software: []

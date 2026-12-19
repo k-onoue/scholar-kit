@@ -18,6 +18,16 @@
 
     const sortedNews = getSortedNews(newsData);
 
+    const sectionLabels: Record<string, string> = {
+        experience: "Experience", education: "Education", awards: "Awards", grants: "Grants",
+    };
+    const career: Record<string, {
+        period: string;
+        title: string;
+        organization: string;
+        description: string[];
+    }[]> = bioData.career;
+
     const profileLinks = bioData.links as ProfileLink[];
     const linkIcons: Record<string, string> = {
         github: "fab fa-github",
@@ -67,6 +77,24 @@
                 {/if}
             </section>
 
+        {:else if career[section]}
+            <section id={section} class="career">
+                <h2>{sectionLabels[section]}</h2>
+                <ul class="item-list">
+                    {#each career[section] as row}
+                        <li>
+                            <span class="item-date">{row.period}</span>
+                            <div class="item-content">
+                                <div class="item-title">{row.title}</div>
+                                <div>{row.organization}</div>
+                                {#each row.description as note}
+                                    <p class="detail">{@html note}</p>
+                                {/each}
+                            </div>
+                        </li>
+                    {/each}
+                </ul>
+            </section>
         {:else if section === "posts"}
             <PostsSection />
         {:else if section === "publications"}
@@ -99,6 +127,22 @@
 </div>
 
 <style>
+    .career .item-date {
+        overflow-wrap: anywhere;
+    }
+    .career .detail {
+        color: color-mix(in srgb, var(--text-color) 76%, var(--bg-color));
+        font-size: var(--font-size-small);
+        margin-top: 2px;
+    }
+    .career .detail :global(a) {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+    .career .item-list li + li {
+        margin-top: 6px;
+    }
+
     /* Give the introduction room when it is the only published section. */
     .home-sections.intro #about {
         display: block;
