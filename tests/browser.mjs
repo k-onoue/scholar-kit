@@ -7,7 +7,9 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import sirv from 'sirv';
 import { readSource } from '../cms/sync/source.mjs';
+import { siteSettings } from '../cms/sync/settings.mjs';
 const state = readSource();
+const { copyrightYear } = siteSettings(state.project);
 const server = createServer(sirv('publish')).listen(0, '127.0.0.1');
 await once(server, 'listening');
 const root = 'http://127.0.0.1:' + server.address().port;
@@ -19,7 +21,9 @@ async function checkFooter(page) {
   const author = footer.getByRole('link', { name: 'Keisuke Onoue', exact: true });
   assert.equal(await author.getAttribute('href'), 'https://k-onoue.github.io/');
   assert.ok(await author.isVisible());
-  assert.ok((await footer.locator('p').first().innerText()).includes(state.profile.web.name));
+  const line = await footer.locator('p').innerText();
+  assert.equal(line.replace(/\s+/g, ' ').trim(),
+    `© ${copyrightYear} ${state.profile.web.name}, Powered by WebsiteCMS, a template by Keisuke Onoue.`);
   assert.ok(await footer.evaluate(el => el.scrollWidth <= el.clientWidth));
 }
 
