@@ -1,0 +1,57 @@
+```website-actions
+```
+
+[使い方](Guide.md)　·　[アイコン](favicon.png)
+
+> はじめに **Profile** で名前と自己紹介を保存し、**Preview** を開きます。ボタンが見えない場合は、Website プラグインを有効にして閲覧モードに切り替えてください。
+
+## Files
+
+```website-files
+```
+
+## Posts
+
+**Published** で公開を指定します。ホームに載せるときは **Home** もオンにします。
+
+```base
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("Articles")
+    - file.path != "Articles/19990724_template.md"
+formulas:
+  document: link(file.path, title)
+properties:
+  formula.document:
+    displayName: Title
+  note.published:
+    displayName: Published
+  note.homepage:
+    displayName: Home
+  note.pinned:
+    displayName: Pinned
+  note.date:
+    displayName: Date
+views:
+  - type: table
+    name: Posts
+    order:
+      - formula.document
+      - published
+      - homepage
+      - pinned
+      - date
+    sort:
+      - property: date
+        direction: DESC
+    columnSize:
+      formula.document: 260
+      note.published: 108
+      note.homepage: 80
+      note.pinned: 80
+      note.date: 112
+```
+
+```website-extras
+```

@@ -1,0 +1,52 @@
+{
+  "name": "obsidian-website-template",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "setup": "node cms/plugin/install.mjs && node cms/sync/materialize.mjs",
+    "prepare": "cd site && svelte-kit sync",
+    "predev": "node cms/sync/materialize.mjs",
+    "dev": "cd site && vite dev",
+    "prebuild": "node cms/sync/materialize.mjs",
+    "build": "cd site && vite build",
+    "preview": "cd site && vite preview",
+    "precheck": "node cms/sync/materialize.mjs",
+    "check": "cd site && svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
+    "cv": "node cms/sync/save-cv.mjs",
+    "images:organize": "node cms/images/add-carousel-images.js site/content/inbox --archive site/content/archive --allow-empty",
+    "images:add": "node cms/images/add-carousel-images.js",
+    "new:post": "node cms/sync/new-post.js",
+    "website:install": "node cms/plugin/install.mjs",
+    "website:check": "node cms/sync/cli.mjs check",
+    "website:sync": "node cms/sync/cli.mjs sync",
+    "website:preview": "node cms/sync/cli.mjs preview",
+    "test": "node --test tests/*.test.mjs",
+    "test:website": "npm test",
+    "test:browser": "node tests/browser.mjs",
+    "verify:public": "node cms/publish/check.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.10",
+    "@sveltejs/kit": "^2.49.1",
+    "@sveltejs/vite-plugin-svelte": "^6.2.1",
+    "katex": "^0.16.27",
+    "markdown-it": "^15.0.2",
+    "mdsvex": "^0.12.6",
+    "playwright-core": "^1.66.0",
+    "rehype-katex-svelte": "^1.2.0",
+    "remark-math": "^3.0.0",
+    "sharp": "^0.34.5",
+    "sirv": "^3.0.2",
+    "svelte": "^5.45.6",
+    "svelte-check": "^4.3.4",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.6",
+    "yaml": "^2.9.0"
+  },
+  "dependencies": {
+    "github-slugger": "^2.0.0",
+    "rehype-autolink-headings": "^7.1.0",
+    "rehype-slug": "^6.0.0"
+  }
+}

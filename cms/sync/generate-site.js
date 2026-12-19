@@ -1,0 +1,55 @@
+import MarkdownIt from 'markdown-it';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { catalog, publicData } from './catalog.mjs';
+import { siteSettings } from './settings.mjs';
+import { note } from './source.mjs';
+import { verifySnapshot } from './snapshot.mjs';
+import { generateFavicons } from '../images/favicon.mjs';
+
+// Only Photos and the favicon are read directly. Articles use the reviewed snapshot.
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const snapshot = verifySnapshot(root);
+await generateFavicons(root);
+const home = JSON.parse(readFileSync(join(root, 'site/content/home.json'), 'utf8'));
+const { links, references, photos } = publicData(home, catalog(root));
+const dest = join(root, 'site/content/generated');
+mkdirSync(join(dest, 'images'), { recursive: true });
+// Keep the local filename out of URLs, including spaces and non-ASCII characters.
+const imports = photos.map((id, i) => {
+  const name = 'photo-' + i + extname(id).toLowerCase();
+  copyFileSync(join(root, 'Website/Photos', id), join(dest, 'images', name));
+  return 'import photo' + i + ' from ' + JSON.stringify('./images/' + name + '?url') + ';';
+});
+imports.push(
+  'const photos: string[] = [' + photos.map((_, i) => 'photo' + i).join(',') + '];',
+  'export default photos;',
+  '',
+);
+// Disable author-supplied HTML. MarkdownIt escapes text and checks link protocols.
+const about = new MarkdownIt({ html: false }).render(home.about || '');
+const list = (name) => JSON.parse(readFileSync(join(root, 'site/content', name + '.json'), 'utf8'));
+const nonempty = {
+  photos: photos.length, about, news: list('news').length,
+  posts: Object.keys(snapshot).some((path) => path.startsWith('site/content/posts/') &&
+    note(path, readFileSync(join(root, path), 'utf8')).meta.homepage),
+  publications: references.length, softwares: list('software').length, links: links.length,
+};
+const sections = home.sections.filter((name) => nonempty[name]);
+const generated = {
+  'settings.json': JSON.stringify(siteSettings(root), null, 2) + '\n',
+  'photos.ts': imports.join('\n'),
+  'profile.json': JSON.stringify({ about, links, sections }, null, 2) + '\n',
+  'references.json': JSON.stringify(references, null, 2) + '\n',
+};
+for (const [name, value] of Object.entries(generated)) writeFileSync(join(dest, name), value);
+console.log(
+  'Website: ' +
+    photos.length +
+    ' photos, ' +
+    references.length +
+    ' publications, ' +
+    links.length +
+    ' links',
+);

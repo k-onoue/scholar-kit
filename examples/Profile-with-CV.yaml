@@ -1,0 +1,42 @@
+name: Alex Morgan
+about: |
+  I study how people use maps to understand cities.
+news:
+  - title: Joined the urban studies group.
+    date: 2025-04-01
+    published: true
+    homepage: true
+    pinned: false
+links:
+  - id: github
+    label: GitHub
+    url: https://github.com/example
+    web: true
+    cv: true
+cv:
+  contact:
+    title:
+      - Researcher
+    address: []
+    email: researcher@example.org
+    website: https://example.org
+  research_interest: |
+    Maps and spatial data in urban research.
+  education:
+    - organization: Example University
+      period: 2021–2025
+      degree: BSc in Geography
+  experience:
+    - organization: Example University
+      period: 2025–Present
+      position: Research Assistant
+  languages:
+    - name: English
+      level: Native
+software:
+  - name: Map Notebook
+    description: An example of a software entry.
+    url: https://example.org/software
+    date: 2025-01-01
+    published: false
+    homepage: true

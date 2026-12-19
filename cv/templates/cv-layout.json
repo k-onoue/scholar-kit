@@ -1,0 +1,39 @@
+{
+  "photo": "profile.pdf",
+  "contact": "CONTACT",
+  "profile": "RESEARCH INTEREST",
+  "education": {
+    "heading": "EDUCATION",
+    "spacing": "8pt"
+  },
+  "work_experience": {
+    "heading": "EXPERIENCE",
+    "spacing": "9pt"
+  },
+  "languages": "LANGUAGES",
+  "publications": {
+    "heading": "PUBLICATIONS",
+    "groups": [
+      {
+        "heading": "JOURNAL ARTICLES",
+        "keyword": "journal"
+      },
+      {
+        "heading": "INTERNATIONAL CONFERENCES",
+        "keyword": "international"
+      },
+      {
+        "heading": "DOMESTIC CONFERENCES",
+        "keyword": "domestic"
+      },
+      {
+        "heading": "PREPRINTS",
+        "keyword": "preprint"
+      }
+    ]
+  },
+  "presentations": {
+    "heading": "ACADEMIC PRESENTATIONS (NON-ARCHIVAL)",
+    "keyword": "non-archival"
+  }
+}
