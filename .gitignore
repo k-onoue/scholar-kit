@@ -10,6 +10,8 @@ __pycache__/
 /site/.svelte-kit/
 /site/content/
 /site/static/blog/
+/site/static/LICENSE.txt
+/site/static/NOTICE.txt
 /site/static/favicon*
 /site/static/apple-touch-icon.png
 /site/static/android-chrome-*.png

@@ -5,6 +5,9 @@ const contentDirectory = decodeURIComponent(new URL('./content', import.meta.url
 
 export default defineConfig({
 	plugins: [sveltekit()],
+	build: {
+		license: { fileName: 'THIRD-PARTY-NOTICES.txt' }
+	},
 	server: {
 		fs: {
 			allow: [contentDirectory]

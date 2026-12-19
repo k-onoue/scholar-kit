@@ -4,7 +4,7 @@ import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { catalog, publicData } from './catalog.mjs';
 import { siteSettings } from './settings.mjs';
-import { note } from './source.mjs';
+import { atomic, inside, note } from './source.mjs';
 import { verifySnapshot } from './snapshot.mjs';
 import { generateFavicons } from '../images/favicon.mjs';
 
@@ -12,6 +12,9 @@ import { generateFavicons } from '../images/favicon.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const snapshot = verifySnapshot(root);
 await generateFavicons(root);
+for (const name of ['LICENSE', 'NOTICE']) {
+  atomic(inside(root, 'site/static/' + name + '.txt'), readFileSync(inside(root, name)));
+}
 const home = JSON.parse(readFileSync(join(root, 'site/content/home.json'), 'utf8'));
 const { links, references, photos } = publicData(home, catalog(root));
 const dest = join(root, 'site/content/generated');

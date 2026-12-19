@@ -2,6 +2,8 @@
   "name": "obsidian-website-template",
   "private": true,
   "version": "0.0.1",
+  "license": "Apache-2.0",
+  "author": "Keisuke Onoue (https://k-onoue.github.io/)",
   "type": "module",
   "scripts": {
     "setup": "node cms/plugin/install.mjs && node cms/sync/materialize.mjs",

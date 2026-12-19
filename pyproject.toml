@@ -2,6 +2,7 @@
 name = "obsidian-website-template"
 version = "0.0.1"
 description = "Python tooling for generating the curriculum vitae"
+license = "Apache-2.0"
 requires-python = ">=3.12"
 dependencies = [
     "pybtex>=0.25",

@@ -7,6 +7,7 @@ import { requireValue as check } from '../sync/catalog.mjs';
 
 const rootFiles = new Set([
   '.nojekyll', 'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest',
+  'LICENSE.txt', 'NOTICE.txt', 'THIRD-PARTY-NOTICES.txt',
   'favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png',
   'android-chrome-192x192.png', 'android-chrome-512x512.png',
 ]);

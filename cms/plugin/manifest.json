@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "minAppVersion": "1.10.0",
   "description": "Edit and publish your website, preview drafts, and create a local CV.",
-  "author": "WebsiteCMS Template",
+  "author": "Keisuke Onoue",
+  "authorUrl": "https://k-onoue.github.io/",
   "isDesktopOnly": true
 }

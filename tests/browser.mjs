@@ -2,7 +2,7 @@
 import { chromium } from 'playwright-core';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import sirv from 'sirv';
@@ -13,8 +13,22 @@ await once(server, 'listening');
 const root = 'http://127.0.0.1:' + server.address().port;
 const output = process.argv[2];
 if (output) await mkdir(output, { recursive: true });
+
+async function checkFooter(page) {
+  const footer = page.getByRole('contentinfo');
+  const author = footer.getByRole('link', { name: 'Keisuke Onoue', exact: true });
+  assert.equal(await author.getAttribute('href'), 'https://k-onoue.github.io/');
+  assert.ok(await author.isVisible());
+  assert.ok((await footer.locator('p').first().innerText()).includes(state.profile.web.name));
+  assert.ok(await footer.evaluate(el => el.scrollWidth <= el.clientWidth));
+}
+
 let browser;
 try {
+  for (const name of ['LICENSE', 'NOTICE']) {
+    assert.deepEqual(await readFile('publish/' + name + '.txt'), await readFile(name));
+  }
+  assert.match(await readFile('publish/THIRD-PARTY-NOTICES.txt', 'utf8'), /svelte/i);
   browser = await chromium.launch({ channel: 'chrome' });
   const errors = [];
   for (const width of [390, 1200]) {
@@ -45,6 +59,7 @@ try {
     for (const theme of ['light', 'dark']) {
       if (theme === 'dark') await page.getByRole('button', { name: 'Toggle dark mode' }).click();
       await page.waitForFunction(t => document.documentElement.dataset.theme === t, theme);
+      await checkFooter(page);
       if (output) await page.screenshot({ path: join(output, width + '-' + theme + '.png'), fullPage: true, animations: 'disabled' });
     }
     const fixedSizes = () => page.locator('header .logo, header .header-clock, header .nav-links a, header button, footer p')
@@ -65,6 +80,7 @@ try {
       const response = await page.goto(root + '/blog/' + post.meta.slug + '/');
       assert.equal(response.status(), 200);
       assert.equal(await page.locator('article').count(), 1);
+      await checkFooter(page);
       const images = page.locator('article img[src^="/blog/"][src$=".webp"]');
       await images.evaluateAll(items => Promise.all(items.map(img => img.decode())));
       if (output) await page.screenshot({ path: join(output, width + '-' + post.meta.slug + '.png'), fullPage: true, animations: 'disabled' });

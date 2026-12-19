@@ -19,6 +19,8 @@
 
 ## 配布用 ZIP
 
+ZIP には [LICENSE](../../LICENSE) と [NOTICE](../../NOTICE) を同梱します。サイトを書き出すと `LICENSE.txt` と `NOTICE.txt` が生成され、Vite が同梱したライブラリのライセンスを `THIRD-PARTY-NOTICES.txt` にまとめます。
+
 個人用の変更を加える前のテンプレートで、`git ls-files` と `git diff --check` を確認します。配布する変更をコミットしてから実行します。
 
 ```sh

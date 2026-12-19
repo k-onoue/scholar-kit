@@ -73,6 +73,8 @@ async function stage(state, files) {
       'site/src',
       'site/static',
       'package.json',
+      'LICENSE',
+      'NOTICE',
       'site/svelte.config.js',
       'site/vite.config.js',
       'site/jsconfig.json',

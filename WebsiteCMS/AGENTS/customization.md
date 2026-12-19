@@ -14,6 +14,12 @@
 | ホームと各セクション | [ホーム](../../site/src/routes/+page.svelte) と [部品](../../site/src/lib/components/) |
 | セクションの順序 | [catalog.mjs](../../cms/sync/catalog.mjs) の `sections` とヘッダーの表示を確認 |
 
+## フッターの表示とライセンス
+
+フッターの著作権表示には Profile の名前と表示年を使います。別の行または右側にテンプレート作者の名前とリンクを表示します。デザインは [Footer.svelte](../../site/src/lib/components/Footer.svelte) で変更できます。
+
+WebsiteCMS のコード、文書、見本の写真 5 枚は [Apache License 2.0](../../LICENSE) で提供します。自分で追加した記事や写真の利用条件は別途設定できます。作者リンクはテンプレートのデザインの一部です。再配布時の条件は [ライセンス第 4 条](https://www.apache.org/licenses/LICENSE-2.0) と [NOTICE](../../NOTICE) を確認してください。
+
 ## エージェントへの頼み方
 
 [エージェントへの指示](agent-instructions.md) を確認し、プロジェクト直下の [AGENTS.md](../../AGENTS.md) を読んでもらってから、どこをどう変えたいか伝えます。次の文を自分の希望に合わせて使えます。
