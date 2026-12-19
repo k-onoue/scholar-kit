@@ -31,7 +31,7 @@ function imageExtension(file) {
 const NODE = ['/opt/homebrew/bin/node', '/usr/local/bin/node', '/usr/bin/node'].find((path) =>
   existsSync(path),
 );
-const message = (e) => new Notice('Website · ' + e.message, 8500);
+const message = (e) => new Notice('WebsiteCMS · ' + e.message, 8500);
 
 function button(el, label, action, cls = '') {
   const b = el.createEl('button', { text: label, cls, attr: { type: 'button' } });
@@ -48,7 +48,7 @@ function button(el, label, action, cls = '') {
   return b;
 }
 
-// Only handle external image files in a Website article.
+// Only handle external image files in a WebsiteCMS article.
 function pasteImages(vault, event, editor, info) {
   const note = info.file;
   if (event.defaultPrevented || !isPost(note?.path)) return;
@@ -449,7 +449,7 @@ class Preview extends ItemView {
     return VIEW;
   }
   getDisplayText() {
-    return 'Website Preview';
+    return 'WebsiteCMS Preview';
   }
   getIcon() {
     return 'panels-top-left';
@@ -545,7 +545,7 @@ module.exports = class WebsiteTools extends Plugin {
       for (const link of el.querySelectorAll('a.internal-link')) {
         const ref = link.dataset.href || link.getAttribute('href');
         if (!ref?.startsWith('../') || !(ref.startsWith('../../') || ref.endsWith('/'))) continue;
-        const target = resolve(this.project, 'Website', dirname(ctx.sourcePath), ref);
+        const target = resolve(this.project, 'WebsiteCMS', dirname(ctx.sourcePath), ref);
         if (!target.startsWith(this.project + sep) || !existsSync(target)) continue;
         const local = document.createElement('a');
         local.textContent = link.textContent;
@@ -606,7 +606,7 @@ module.exports = class WebsiteTools extends Plugin {
     adminBar('website-files', 'Files', (bar) => {
       button(bar, 'Profile.yaml', () => this.editSource(PROFILE));
       button(bar, 'Publications', () => this.editSource(BIB));
-      button(bar, 'Photos', () => this.openPath('Website/Photos'));
+      button(bar, 'Photos', () => this.openPath('WebsiteCMS/Photos'));
     });
     adminBar('website-extras', 'Tools', (bar) => {
       this.call({ action: 'settings' }).then((settings) => {
@@ -622,7 +622,7 @@ module.exports = class WebsiteTools extends Plugin {
         if (settings.url) button(bar, 'Live site ↗', () => shell.openExternal(settings.url));
       }).catch(message);
     });
-    this.addRibbonIcon('panels-top-left', 'Website · Admin', () => this.start().catch(message));
+    this.addRibbonIcon('panels-top-left', 'WebsiteCMS · Admin', () => this.start().catch(message));
     this.status = this.addStatusBarItem();
     this.status.addClass('website-tools-status');
     this.registerEvent(this.app.workspace.on('active-leaf-change', () => this.updateStatus()));
@@ -650,7 +650,7 @@ module.exports = class WebsiteTools extends Plugin {
     this.status.toggle(!!path);
     if (!path) return;
     const article = isPost(path);
-    button(this.status, 'Website', () => this.start());
+    button(this.status, 'WebsiteCMS', () => this.start());
     button(this.status, article ? 'Preview Post' : 'Preview Home', () =>
       this.preview(article ? path : undefined),
     );
@@ -748,7 +748,7 @@ module.exports = class WebsiteTools extends Plugin {
       if (!/^https:\/\/[a-z0-9-]+\.github\.io$/i.test(url))
         throw Error('独自ドメインの場合は Export から書き出してください。');
     }
-    const progress = new Notice('Website · 書き出しています…', 0);
+    const progress = new Notice('WebsiteCMS · 書き出しています…', 0);
     try {
       const report = await this.call({ action: 'export' });
       new ExportReview(this, report, publish).open();
@@ -756,7 +756,7 @@ module.exports = class WebsiteTools extends Plugin {
   }
   call(request, keepAlive) {
     if (!this.node || !existsSync(this.node) || !existsSync(join(this.project, 'node_modules/yaml')) || !existsSync(join(this.project, 'cms/plugin/obsidian.mjs')))
-      throw Error('Setup.command を実行し、Website フォルダを保管庫として開いてください。');
+      throw Error('Setup.command を実行し、WebsiteCMS フォルダを保管庫として開いてください。');
     return new Promise((resolve, reject) => {
       const child = spawn(this.node, ['cms/plugin/obsidian.mjs'], {
         cwd: this.project,

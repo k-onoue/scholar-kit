@@ -19,7 +19,7 @@ mkdirSync(join(dest, 'images'), { recursive: true });
 // Keep the local filename out of URLs, including spaces and non-ASCII characters.
 const imports = photos.map((id, i) => {
   const name = 'photo-' + i + extname(id).toLowerCase();
-  copyFileSync(join(root, 'Website/Photos', id), join(dest, 'images', name));
+  copyFileSync(join(root, 'WebsiteCMS/Photos', id), join(dest, 'images', name));
   return 'import photo' + i + ' from ' + JSON.stringify('./images/' + name + '?url') + ';';
 });
 imports.push(
@@ -45,7 +45,7 @@ const generated = {
 };
 for (const [name, value] of Object.entries(generated)) writeFileSync(join(dest, name), value);
 console.log(
-  'Website: ' +
+  'WebsiteCMS: ' +
     photos.length +
     ' photos, ' +
     references.length +

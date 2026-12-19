@@ -29,7 +29,7 @@ function ico(frames) {
   return Buffer.concat([header, ...frames.map(([, bytes]) => bytes)]);
 }
 
-export async function generateFavicons(project, source = inside(project, 'Website/favicon.png')) {
+export async function generateFavicons(project, source = inside(project, 'WebsiteCMS/favicon.png')) {
   let png;
   try {
     const image = sharp(readFileSync(source)).autoOrient().ensureAlpha();
@@ -39,7 +39,7 @@ export async function generateFavicons(project, source = inside(project, 'Websit
       size, await image.clone().resize(size, size, { fit: 'cover' }).png().toBuffer(),
     ])));
   } catch (cause) {
-    throw Error('Website/favicon.png に読み込める PNG 画像を指定してください。', { cause });
+    throw Error('WebsiteCMS/favicon.png に読み込める PNG 画像を指定してください。', { cause });
   }
 
   const output = (name, bytes) => atomic(inside(project, 'site/static/' + name), bytes);

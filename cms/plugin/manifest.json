@@ -1,9 +1,9 @@
 {
   "id": "website-tools",
-  "name": "Website",
+  "name": "WebsiteCMS",
   "version": "1.0.0",
   "minAppVersion": "1.10.0",
   "description": "Edit and publish your website, preview drafts, and create a local CV.",
-  "author": "Website Template",
+  "author": "WebsiteCMS Template",
   "isDesktopOnly": true
 }

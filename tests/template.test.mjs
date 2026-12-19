@@ -15,7 +15,7 @@ import { profileSummary, editProfile } from '../cms/plugin/profile-form.mjs';
 function minimal(t) {
   const project = mkdtempSync(join(tmpdir(), 'website test '));
   t.after(() => rmSync(project, { recursive: true, force: true }));
-  const base = join(project, 'Website');
+  const base = join(project, 'WebsiteCMS');
   mkdirSync(join(base, 'Articles'), { recursive: true });
   const profile = join(base, 'Profile.yaml');
   writeFileSync(profile, '# public\nname: Example\nabout: A short introduction.\n');

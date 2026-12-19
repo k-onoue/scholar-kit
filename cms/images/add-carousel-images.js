@@ -12,7 +12,7 @@ import path from "node:path";
 import process from "node:process";
 import sharp from "sharp";
 
-const DEFAULT_OUTPUT_DIR = path.resolve(process.cwd(), "Website/Photos");
+const DEFAULT_OUTPUT_DIR = path.resolve(process.cwd(), "WebsiteCMS/Photos");
 const SUPPORTED_EXTENSIONS = new Set([
     ".avif",
     ".heic",

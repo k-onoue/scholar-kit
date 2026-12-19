@@ -106,7 +106,7 @@ export function bibliography(raw, layout) {
 
 export const bibliographyPath = 'cv/publications.bib';
 
-export function catalog(root, bib = readFileSync(join(root, bibliographyPath), 'utf8'), base = join(root, 'Website')) {
+export function catalog(root, bib = readFileSync(join(root, bibliographyPath), 'utf8'), base = join(root, 'WebsiteCMS')) {
   const entries = bibliography(bib);
   const photoDir = join(base, 'Photos');
   const folder = lstatSync(photoDir, { throwIfNoEntry: false });

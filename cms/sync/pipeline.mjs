@@ -86,10 +86,10 @@ async function stage(state, files) {
         filter: (path) => path !== join(source, 'site/static/blog'),
       });
     }
-    mkdirSync(join(tmp, 'Website/Photos'), { recursive: true });
-    cpSync(inside(state.base, 'favicon.png'), join(tmp, 'Website/favicon.png'));
+    mkdirSync(join(tmp, 'WebsiteCMS/Photos'), { recursive: true });
+    cpSync(inside(state.base, 'favicon.png'), join(tmp, 'WebsiteCMS/favicon.png'));
     for (const id of state.groups.photos) {
-      cpSync(join(state.base, 'Photos', id), join(tmp, 'Website/Photos', id));
+      cpSync(join(state.base, 'Photos', id), join(tmp, 'WebsiteCMS/Photos', id));
     }
     const webFiles = new Map(files);
     webFiles.delete(cvPath);

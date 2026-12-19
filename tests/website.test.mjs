@@ -29,11 +29,11 @@ import { generateFavicons } from '../cms/images/favicon.mjs';
 function fixture(t) {
   const project = mkdtempSync(join(tmpdir(), 'website-fixture-'));
   t.after(() => rmSync(project, { recursive: true, force: true }));
-  const base = join(project, 'Website');
+  const base = join(project, 'WebsiteCMS');
   for (const dir of [
     'cv/templates', 'cv/scripts',
-    'Website/Photos',
-    'Website/Articles',
+    'WebsiteCMS/Photos',
+    'WebsiteCMS/Articles',
   ]) {
     mkdirSync(join(project, dir), { recursive: true });
   }
@@ -43,14 +43,14 @@ function fixture(t) {
   for (const f of ['templates/cv-template.tex.tpl', 'profile.pdf', 'scripts/render_cv.py', 'scripts/prepare-fonts.sh'])
     file('cv/' + f, 'demo');
   file(
-    'Website/publications.bib',
+    'WebsiteCMS/publications.bib',
     '@article{first,\n  title = {A {Test}},\n  author = "A, B",\n  year = 2024,\n  keywords = {journal},\n  abstract = {private}\n}\n\n@misc{other,\n  title = {Also public}\n}\n',
   );
   file(bibliographyPath, readFileSync(join(base, 'publications.bib')));
-  file('Website/Photos/a.webp', 'test');
-  file('Website/Photos/b.webp', 'another');
+  file('WebsiteCMS/Photos/a.webp', 'test');
+  file('WebsiteCMS/Photos/b.webp', 'another');
   const write = (name, props, body = '') =>
-    file('Website/' + name + '.md', '---\n' + stringify(props) + '---\n' + body);
+    file('WebsiteCMS/' + name + '.md', '---\n' + stringify(props) + '---\n' + body);
   const fields = {
     published: true,
     date: '2025-02-01',
@@ -87,7 +87,7 @@ function fixture(t) {
   const profile = (edit) => {
     const next = structuredClone(data);
     if (edit) edit(next);
-    file('Website/Profile.yaml', stringify(next));
+    file('WebsiteCMS/Profile.yaml', stringify(next));
   };
   profile();
   write('Articles/item', { ...fields, slug: 'stable', internal: 'private' }, 'Public body');
@@ -347,7 +347,7 @@ test('all image files are discovered directly, even without another export', (t)
   const { project, read } = fixture(t);
   const files = compile(read());
   writeSnapshot(project, files);
-  const dir = join(project, 'Website/Photos');
+  const dir = join(project, 'WebsiteCMS/Photos');
   for (const id of ['夏 2026.JPG', 'test.png', '.hidden.webp', 'readme.txt'])
     writeFileSync(join(dir, id), 'demo');
   rmSync(join(dir, 'a.webp'));

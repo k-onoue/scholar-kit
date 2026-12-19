@@ -23,5 +23,5 @@
 
 初期状態では解析はオフです。サイトの字体と一部のアイコンには Google Fonts と cdnjs を利用します。
 
-- **GoatCounter** を使う場合は公開先 URL を設定し、Obsidian のコマンドパレットで **Website: Analytics** を開きます。自分のサイトコードと統計読み取り用トークンを入力します。サイトコードは [config/site.yaml](../../config/site.yaml)、トークンは Mac のキーチェーンに保存します。再公開すると指定した公開先で計測を開始します。
+- **GoatCounter** を使う場合は公開先 URL を設定し、Obsidian のコマンドパレットで **WebsiteCMS: Analytics** を開きます。自分のサイトコードと統計読み取り用トークンを入力します。サイトコードは [config/site.yaml](../../config/site.yaml)、トークンは Mac のキーチェーンに保存します。再公開すると指定した公開先で計測を開始します。
 - **Google Search Console** は、公開先の所有権を自分で確認した後、同じ設定ファイルの `searchConsole` を `true` にします。Admin を開き直すと該当サイトの管理画面へのリンクが表示されます。

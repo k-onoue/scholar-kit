@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeFileSync, readFileSync, lstatSync, mkdirSync, copyFileSync } from 'node:fs';
 
-const vault = fileURLToPath(new URL('../../Website/', import.meta.url));
+const vault = fileURLToPath(new URL('../../WebsiteCMS/', import.meta.url));
 const folder = join(vault, '.obsidian', 'plugins', 'website-tools');
 for (const dir of [join(vault, '.obsidian'), join(vault, '.obsidian/plugins')]) {
   const stat = lstatSync(dir, { throwIfNoEntry: false });
@@ -13,7 +13,7 @@ if (
   !lstatSync(join(vault, 'Admin.md')).isFile() ||
   !lstatSync(join(vault, 'Articles')).isDirectory()
 )
-  throw Error('サイトの Website フォルダを確認してください');
+  throw Error('サイトの WebsiteCMS フォルダを確認してください');
 const existing = lstatSync(folder, { throwIfNoEntry: false });
 if (
   existing &&

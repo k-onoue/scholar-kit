@@ -17,8 +17,8 @@ __pycache__/
 /cv/*.pdf
 /cv/cv.yaml
 /cv/publications.bib
-/Website/.obsidian/
-/Website/.trash/
+/WebsiteCMS/.obsidian/
+/WebsiteCMS/.trash/
 /.website-output-*/
 /.website-backup-*/
 /publish/

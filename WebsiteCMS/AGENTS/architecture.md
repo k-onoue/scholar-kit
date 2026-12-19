@@ -2,13 +2,13 @@
 
 [[Admin|Admin に戻る]]　·　[[AGENTS/agent-instructions|エージェントへの指示]]　·　[[AGENTS/guide|操作ガイド]]
 
-編集するデータは [Website](../) に集まっています。Obsidian はこのフォルダだけを開きます。開発時はプロジェクト全体を開きます。
+編集するデータは [WebsiteCMS](../) に集まっています。Obsidian はこのフォルダだけを開きます。開発時はプロジェクト全体を開きます。
 
-文書の原本は `Website/AGENTS/` にあります。Obsidian の閲覧モードでは、Website プラグインが保管庫外のソースファイルへのリンクを Finder で表示し、PDF は直接開きます。
+文書の原本は `WebsiteCMS/AGENTS/` にあります。Obsidian の閲覧モードでは、WebsiteCMS プラグインが保管庫外のソースファイルへのリンクを Finder で表示し、PDF は直接開きます。
 
 ```mermaid
 flowchart TD
-    A["Website / Admin"] --> B["Profile.yaml・Articles・Photos・publications.bib・favicon.png"]
+    A["WebsiteCMS / Admin"] --> B["Profile.yaml・Articles・Photos・publications.bib・favicon.png"]
     B --> C["公開指定と入力内容を確認"]
     C --> D["プレビュー用の一時サイト"]
     C --> E["公開用に再生成"]
@@ -23,11 +23,11 @@ flowchart TD
 
 | 場所 | 役割 |
 | --- | --- |
-| [Website/AGENTS](agent-instructions.md) | 操作ガイド、設計、エージェントへの指示。公開ファイルには含めない |
-| [Website/Admin.md](../Admin.md) | 管理ノート。ボタンは専用プラグイン、チェックボックスは Bases が表示する |
-| [Website/Profile.yaml](../Profile.yaml) | 名前と自己紹介。必要に応じて News、Links、CV、Softwares を加える |
-| [Website/Articles](../Articles/) | 記事の Markdown と `images/記事ファイル名/` に置く画像 |
-| [Website/Photos](../Photos/)・[publications.bib](../publications.bib) | ホーム用の写真と業績。全件が掲載対象 |
+| [WebsiteCMS/AGENTS](agent-instructions.md) | 操作ガイド、設計、エージェントへの指示。公開ファイルには含めない |
+| [WebsiteCMS/Admin.md](../Admin.md) | 管理ノート。ボタンは専用プラグイン、チェックボックスは Bases が表示する |
+| [WebsiteCMS/Profile.yaml](../Profile.yaml) | 名前と自己紹介。必要に応じて News、Links、CV、Softwares を加える |
+| [WebsiteCMS/Articles](../Articles/) | 記事の Markdown と `images/記事ファイル名/` に置く画像 |
+| [WebsiteCMS/Photos](../Photos/)・[publications.bib](../publications.bib) | ホーム用の写真と業績。全件が掲載対象 |
 | [config/site.yaml](../../config/site.yaml) | 公開 URL、時計、著作権表示の年、解析の設定 |
 | [cms/plugin](../../cms/plugin/) | Obsidian のボタン、入力画面、プレビュー。Node.js 側の入口は `obsidian.mjs` |
 | [cms/sync](../../cms/sync/)・[cms/images](../../cms/images/) | 入力の検査、掲載データの選別、画像処理、プレビューと書き出し |
@@ -44,4 +44,4 @@ Preview は一時フォルダにサイトを作り、同じパソコンでだけ
 
 ## 再生成されるもの
 
-`Website/.obsidian/plugins/website-tools/` はプラグインのコピーです。実装は `cms/plugin/` で編集します。`site/content/`、`site/static/blog/`、生成したアイコン、`publish/` は書き出し先です。ここに原稿や保管用のデータを置かないでください。
+`WebsiteCMS/.obsidian/plugins/website-tools/` はプラグインのコピーです。実装は `cms/plugin/` で編集します。`site/content/`、`site/static/blog/`、生成したアイコン、`publish/` は書き出し先です。ここに原稿や保管用のデータを置かないでください。

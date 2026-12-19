@@ -17,7 +17,7 @@ import {
 } from './catalog.mjs';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
-export const vault = resolve(process.env.WEBSITE_SOURCE || join(root, 'Website'));
+export const vault = resolve(process.env.WEBSITE_SOURCE || join(root, 'WebsiteCMS'));
 export const hash = (data) => createHash('sha256').update(data).digest('hex');
 export const json = (value) => JSON.stringify(value, null, 2) + '\n';
 export const postFolder = 'Articles';
@@ -55,7 +55,7 @@ export function note(path, source) {
 }
 
 export function readSource(base = vault, project = root) {
-  check(!lstatSync(base).isSymbolicLink(), 'Website には実フォルダを指定してください');
+  check(!lstatSync(base).isSymbolicLink(), 'WebsiteCMS には実フォルダを指定してください');
   const revisions = [];
   function readText(path) {
     const source = readFileSync(inside(base, path), 'utf8');
