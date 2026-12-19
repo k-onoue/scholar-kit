@@ -44,6 +44,20 @@ try {
       await page.waitForFunction(t => document.documentElement.dataset.theme === t, theme);
       if (output) await page.screenshot({ path: join(output, width + '-' + theme + '.png'), fullPage: true, animations: 'disabled' });
     }
+    const fixedSizes = () => page.locator('header .logo, header .header-clock, header .nav-links a, header button, footer p')
+      .evaluateAll(nodes => nodes.map(node => getComputedStyle(node).fontSize));
+    const readingSize = () => page.locator('main').evaluate(node => parseFloat(getComputedStyle(node).fontSize));
+    const initialFixedSizes = await fixedSizes();
+    const initialReadingSize = await readingSize();
+    await page.getByRole('button', { name: 'Adjust font size' }).click();
+    await page.getByRole('button', { name: 'Increase font size' }).click();
+    assert.ok(await readingSize() > initialReadingSize);
+    assert.deepEqual(await fixedSizes(), initialFixedSizes);
+    await page.getByRole('button', { name: 'Decrease font size' }).click({ clickCount: 2 });
+    assert.ok(await readingSize() < initialReadingSize);
+    assert.deepEqual(await fixedSizes(), initialFixedSizes);
+    await page.getByRole('button', { name: 'Reset font size to 110%' }).click();
+    await page.keyboard.press('Escape');
     for (const post of state.records.posts.filter(n => n.meta.published)) {
       const response = await page.goto(root + '/blog/' + post.meta.slug + '/');
       assert.equal(response.status(), 200);

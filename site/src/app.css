@@ -175,10 +175,14 @@ a:is(:hover, :focus-visible) {
     width: 100%;
 }
 
+/* Keep the header and footer independent of the reading size. */
+header,
+footer {
+    font-size: medium;
+}
+
 /* Header & Nav */
 header {
-    /* Keep navigation and font controls stable while the reading size changes. */
-    font-size: medium;
     background: var(--bg-color);
     border-bottom: var(--border-thin);
     position: sticky;
@@ -850,8 +854,12 @@ article li,
 footer {
     padding: 16px 0;
     color: var(--text-muted);
-    font-size: var(--font-size-small);
     border-top: 1px solid var(--section-rule);
+}
+
+footer .container {
+    /* Match 0.75rem at the default 110% reading size. */
+    font-size: 0.825em;
 }
 
 @media (prefers-reduced-motion: reduce) {
