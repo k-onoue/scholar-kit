@@ -1,7 +1,6 @@
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeFileSync, readFileSync, lstatSync, mkdirSync, copyFileSync } from 'node:fs';
-import { installGuide } from './guide.mjs';
 
 const vault = fileURLToPath(new URL('../../Website/', import.meta.url));
 const folder = join(vault, '.obsidian', 'plugins', 'website-tools');
@@ -32,5 +31,4 @@ for (const name of ['manifest.json', 'main.js', 'styles.css']) {
 const runtime = join(folder, 'runtime.json');
 if (lstatSync(runtime, { throwIfNoEntry: false })?.isSymbolicLink()) throw Error('runtime.json を確認してください。');
 writeFileSync(runtime, JSON.stringify({ node: process.execPath }) + '\n');
-installGuide(vault);
 console.log(folder);

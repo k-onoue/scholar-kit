@@ -1,9 +1,11 @@
 ```website-actions
 ```
 
-[使い方](Guide.md)　·　[アイコン](favicon.png)
+[[AGENTS/guide|使い方]]　·　[[AGENTS/agent-instructions|エージェントへの指示]]　·　[[AGENTS/architecture|構成]]　·　[[favicon.png|アイコン]]
 
 > はじめに **Profile** で名前と自己紹介を保存し、**Preview** を開きます。ボタンが見えない場合は、Website プラグインを有効にして閲覧モードに切り替えてください。
+>
+> 公開前に [[AGENTS/guide#見本の写真と記事を差し替える|見本の写真と記事]] を確認してください。
 
 ## Files
 

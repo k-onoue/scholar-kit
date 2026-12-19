@@ -5,7 +5,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 fail() {
   echo
   echo "$1"
-  echo "手順は docs/installation.md を参照してください。"
+  echo "手順は Website/AGENTS/installation.md を参照してください。"
   if [[ -t 0 ]]; then read -r "?Return で閉じます。"; fi
   exit 1
 }
@@ -23,7 +23,7 @@ fi
 
 echo "1/2  サイトのライブラリを準備します。"
 npm ci --no-audit --no-fund || fail "インターネット接続と Node.js を確認して、再実行してください。"
-echo "2/2  操作ガイドと Website プラグインを入れます。"
+echo "2/2  Website プラグインを入れます。"
 npm run setup || fail "上に表示されたファイル名と内容を確認してください。"
 echo
 echo "準備ができました。Obsidian で「保管庫としてフォルダを開く」を選び、次のフォルダを開きます。"

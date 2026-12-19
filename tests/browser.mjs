@@ -30,6 +30,9 @@ try {
     await page.waitForLoadState('networkidle');
     assert.equal(await page.title(), state.profile.web.name);
     assert.equal(await page.locator('#about').count(), 1);
+    const carousel = page.locator('.image-carousel img');
+    assert.equal(await carousel.count(), Number(state.groups.photos.length > 0));
+    if (state.groups.photos.length) await carousel.evaluate(img => img.decode());
     assert(!/No (posts|software|news|publications) found\./i.test(await page.locator('body').innerText()));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.equal(await page.locator('#posts').count(),
@@ -62,6 +65,9 @@ try {
       const response = await page.goto(root + '/blog/' + post.meta.slug + '/');
       assert.equal(response.status(), 200);
       assert.equal(await page.locator('article').count(), 1);
+      const images = page.locator('article img[src^="/blog/"][src$=".webp"]');
+      await images.evaluateAll(items => Promise.all(items.map(img => img.decode())));
+      if (output) await page.screenshot({ path: join(output, width + '-' + post.meta.slug + '.png'), fullPage: true, animations: 'disabled' });
     }
     await page.close();
   }

@@ -4,7 +4,8 @@ const { shell } = require('electron');
 const { spawn } = require('node:child_process');
 const { existsSync, lstatSync } = require('node:fs');
 const { homedir } = require('node:os');
-const { join, dirname } = require('node:path');
+const { join, dirname, resolve, sep } = require('node:path');
+const { pathToFileURL } = require('node:url');
 
 const VIEW = 'website-tools-preview';
 const ANALYTICS = 'website-tools-analytics';
@@ -537,6 +538,28 @@ module.exports = class WebsiteTools extends Plugin {
   async onload() {
     this.childrenRunning = new Set();
     this.project = dirname(this.app.vault.adapter.getBasePath());
+    // Obsidian only resolves note links inside the vault. Keep repository links
+    // portable in Markdown and resolve them locally when reading the guides.
+    this.registerMarkdownPostProcessor((el, ctx) => {
+      if (!ctx.sourcePath.startsWith('AGENTS/')) return;
+      for (const link of el.querySelectorAll('a.internal-link')) {
+        const ref = link.dataset.href || link.getAttribute('href');
+        if (!ref?.startsWith('../') || !(ref.startsWith('../../') || ref.endsWith('/'))) continue;
+        const target = resolve(this.project, 'Website', dirname(ctx.sourcePath), ref);
+        if (!target.startsWith(this.project + sep) || !existsSync(target)) continue;
+        const local = document.createElement('a');
+        local.textContent = link.textContent;
+        local.className = 'external-link';
+        local.href = pathToFileURL(target).href;
+        local.title = target;
+        local.onclick = event => {
+          event.preventDefault();
+          if (target.endsWith('.pdf')) shell.openPath(target);
+          else shell.showItemInFolder(target);
+        };
+        link.replaceWith(local);
+      }
+    });
     const runtime = join(this.app.vault.adapter.getBasePath(), '.obsidian/plugins/website-tools/runtime.json');
     this.node = (existsSync(runtime) && JSON.parse(require('node:fs').readFileSync(runtime, 'utf8')).node) || NODE;
     const openSearchConsole = async () => {

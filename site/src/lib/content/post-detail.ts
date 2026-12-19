@@ -57,10 +57,16 @@ export function countWords(content: string): number {
         }
     }
 
-    return lines
+    const text = lines
         .slice(contentStart)
         .join(" ")
-        .trim()
-        .split(/\s+/)
-        .filter((word) => word.length > 0).length;
+        .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+        .trim();
+
+    // Japanese captions and paragraphs do not separate words with spaces.
+    if (/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(text)) {
+        const words = new Intl.Segmenter("ja", { granularity: "word" });
+        return Array.from(words.segment(text)).filter(word => word.isWordLike).length;
+    }
+    return text ? text.split(/\s+/).length : 0;
 }
