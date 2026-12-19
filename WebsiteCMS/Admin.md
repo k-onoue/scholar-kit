@@ -1,11 +1,11 @@
 ```website-actions
 ```
 
-[[AGENTS/guide|使い方]]　·　[[AGENTS/agent-instructions|エージェントへの指示]]　·　[[AGENTS/architecture|構成]]　·　[[favicon.png|アイコン]]
+[[AGENTS/guide|Editing guide]] · [[AGENTS/agent-instructions|Agent instructions]] · [[AGENTS/architecture|Architecture]] · [[favicon.png|Favicon]]
 
-> はじめに **Profile** で名前と自己紹介を保存し、**Preview** を開きます。ボタンが見えない場合は、WebsiteCMS プラグインを有効にして閲覧モードに切り替えてください。
+> Open **Profile** to save your name and bio, then click **Preview**. If the buttons are missing, enable the WebsiteCMS plugin and switch to Reading view.
 >
-> **Profile.yaml** の [[AGENTS/guide#経歴を編集する|職歴・学歴・受賞歴・研究助成]] は架空の記入例です。公開前に [[AGENTS/guide#見本の写真と記事を差し替える|写真と記事]] も確認してください。
+> The [[AGENTS/guide#Background|experience, education, awards and grants]] in **Profile.yaml** are fictional. Replace them and review the [[AGENTS/guide#Samples|sample photos and post]] before publishing.
 
 ## Files
 
@@ -14,7 +14,7 @@
 
 ## Posts
 
-**Published** で公開を指定します。ホームに載せるときは **Home** もオンにします。
+Check **Published** to include a post in the next public build. Check **Home** as well to list it on the homepage.
 
 ```base
 filters:

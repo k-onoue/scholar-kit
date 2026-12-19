@@ -1,4 +1,4 @@
-# 公開時に設定。空欄のままでもプレビューと書き出しができます。
+# Set the URL before publishing. Preview and Export also work with a blank URL.
 url: ""
 clockOffsetHours: null
 copyrightYear: null

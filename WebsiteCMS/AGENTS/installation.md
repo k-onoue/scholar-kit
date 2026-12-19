@@ -1,37 +1,42 @@
-# ScholarKit の初回セットアップ
+# Set up ScholarKit on a Mac
 
-Mac で、名前と自己紹介だけのサイトを手元に作ります。ここまでの作業は GitHub アカウントなしで試せます。初回はインターネット接続が必要です。
+You can preview a site on your Mac with just a name and a short bio. The first setup needs an internet connection. You can try the preview without a GitHub account.
 
-## 1　アプリを用意する
+## 1. Install the apps
 
-- [Obsidian](https://obsidian.md/download) のデスクトップ版をインストールし、アプリケーションフォルダに移します。初回の画面で新しい保管庫を作る必要はありません。
-- [Node.js](https://nodejs.org/) の LTS 版をインストールします。サイトの生成に使います。対応するバージョンは 22.12 以降の 22 系、または 24 以上です。
+- Download [Obsidian for desktop](https://obsidian.md/download) and move it to Applications. You can skip creating a vault on the welcome screen.
+- Install the LTS release of [Node.js](https://nodejs.org/). ScholarKit uses it to build the site. Supported versions are 22.12 or later in the 22.x series, and 24 or newer.
 
-## 2　Git で取得する
+## 2. Get a copy with Git
 
-1. ScholarKit のリポジトリで **Code → HTTPS** から URL をコピーします。保存したい場所でターミナルを開き、`git clone` の後に半角スペースを入れ、URL を貼り付けて実行します。Git のインストールを求められたら案内に従います。
-2. 取得した `scholar-kit` フォルダを Finder で開きます。中の `WebsiteCMS` はこの名前と位置のまま使います。
-3. 入手元と内容を確認して、[Setup.command](../../Setup.command) をダブルクリックします。必要なライブラリと専用プラグインがこのフォルダに入ります。
-4. 「準備ができました」と表示されたら、Finder で選択されている `WebsiteCMS` の場所を確認します。
+1. Open Terminal in the folder where you want to keep your project. Copy the command below, paste it into Terminal and press Return. If macOS asks you to install the developer tools for Git, follow the prompts and run the command again.
 
-## 3　Obsidian で開く
+   ```sh
+   git clone https://github.com/k-onoue/scholar-kit.git
+   ```
 
-1. [保管庫としてフォルダを開く](https://help.obsidian.md/manage-vaults) を選び、直下に `Admin.md` がある [WebsiteCMS](../) を指定します。保管庫は Obsidian でひとまとまりとして扱うフォルダです。
-2. この保管庫に入っているプラグインを信頼できることを確認し、[コミュニティプラグイン](https://help.obsidian.md/plugin-security) を許可します。「設定 → コミュニティプラグイン」で **WebsiteCMS** をオンにします。専用プラグインはパソコン上でプレビューや公開の処理を実行します。
-3. 「設定 → コアプラグイン」で **Bases** が有効になっていることを確認します。
-4. [Admin](../Admin.md) を閲覧モードで開き、**Profile** で名前と自己紹介を保存します。**Preview** に自分の名前が出たら準備完了です。
+2. Open the new `scholar-kit` folder in Finder. Keep the `WebsiteCMS` folder in its original location with its original name.
+3. Review the source and contents of [Setup.command](../../Setup.command). If you trust it, double-click the file. It installs the libraries and the WebsiteCMS plugin inside the project.
+4. When you see **Setup complete**, Finder will select the `WebsiteCMS` folder. This is the folder to open in Obsidian.
 
-次回からは Obsidian で Admin を開くだけです。公開前に [経歴](guide.md#経歴を編集する) と [見本の写真と記事](guide.md#見本の写真と記事を差し替える) を確認してください。写真、記事、業績は空でも構いません。
+## 3. Open WebsiteCMS in Obsidian
 
-保管庫の `AGENTS/` には [操作ガイド](guide.md) と [エージェントへの指示](agent-instructions.md) があります。Admin から原本を読めます。
+1. A vault is a folder that Obsidian treats as a collection of notes. Choose [Open folder as vault](https://help.obsidian.md/manage-vaults) and select [WebsiteCMS](../). You should see `Admin.md` directly inside it.
+2. Review the bundled plugin. If you trust it, allow [community plugins](https://help.obsidian.md/plugin-security) for this vault. Turn on **WebsiteCMS** under **Settings → Community plugins**. The plugin runs preview and publishing commands on your computer.
+3. Under **Settings → Core plugins**, make sure **Bases** is on. It displays the posts table.
+4. Open [Admin](../Admin.md) in Reading view. Click **Profile**, enter your name and bio, then click **Save**. Open **Preview** and look for your name.
 
-## つまずいたとき
+Next time, open Admin in Obsidian to start editing. Before publishing, check the [background entries](guide.md#Background) and [sample photos and post](guide.md#Samples). You can leave photos, posts and publications empty.
 
-- Mac が実行を止めた場合は入手元とファイルの内容を確認してください。手動で準備する場合は、ターミナルで `cd` と半角スペースを入力し、取得したフォルダをドロップして Return を押します。次に `npm ci` と `npm run setup` を順番に実行します。
-- Node.js の更新後や別の Mac に移した後は Setup.command を再実行し、Obsidian を開き直します。プラグインと依存ライブラリは更新され、書いた原稿は残ります。
-- ボタンが見えなければ、開いているフォルダの階層、閲覧モード、WebsiteCMS プラグインの順に確認してください。ほかの保管庫の設定を変更する必要はありません。
-- 追加の YAML エディタや BibTeX エディタは任意です。初期状態では Admin の **Profile.yaml** と **Publications** からテキストを編集できます。
+Admin links to the [editing guide](guide.md) and [agent instructions](agent-instructions.md) in the vault's `AGENTS/` folder.
 
-## 補足・未確認事項
+## Troubleshooting
 
-Mac のデスクトップ版を想定しています。ほかの OS での動作は未確認です。スマートフォン版では専用プラグインを利用できません。
+- **macOS blocks setup.** Check where the files came from and review the script. To run the steps manually, type `cd` followed by a space in Terminal, drag the cloned project folder into the window and press Return. Run `npm ci`, then `npm run setup`.
+- **You updated Node.js or moved to another Mac.** Run `Setup.command` again and reopen Obsidian. Setup refreshes the plugin and libraries and preserves your writing.
+- **Buttons are missing.** Check that you opened the folder containing `Admin.md`, switched to Reading view and enabled WebsiteCMS in this vault.
+- **You need to edit YAML or BibTeX.** Use **Profile.yaml** or **Publications** in Admin to edit plain text. Additional editors are optional.
+
+## Platform support
+
+We recommend Obsidian for desktop on macOS. Other desktop operating systems are untested. The WebsiteCMS plugin requires the desktop app.

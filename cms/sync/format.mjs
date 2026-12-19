@@ -8,7 +8,7 @@ export function formatProfile(raw) {
   const text = doc.toString({ indent: 2, lineWidth: 0 });
   if (raw !== text) {
     const next = profileData(text);
-    check(isDeepStrictEqual(next.value, value), profilePath + ' の整形で値が変わりました');
+    check(isDeepStrictEqual(next.value, value), profilePath + ' changed during formatting. Check the profile values.');
   }
   return text;
 }
@@ -45,7 +45,7 @@ export function formatBib(raw) {
   check(
     text.replace(/\s/g, '') === raw.replace(/\s/g, '') &&
       isDeepStrictEqual(bibliography(text), before),
-    'publications.bib の整形で内容が変わりました',
+    'Formatting changed the contents of publications.bib.',
   );
   return text;
 }

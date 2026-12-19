@@ -200,7 +200,7 @@ class EditProfile extends Modal {
   onOpen() {
     const el = this.contentEl;
     this.setTitle('Profile');
-    el.createEl('p', { text: 'ホームに表示する名前と自己紹介です。経歴の編集と掲載設定は Profile.yaml から行えます。' });
+    el.createEl('p', { text: 'Your name and bio appear on the homepage. Open Profile.yaml to edit your background and choose which entries to show.' });
     const form = el.createDiv({ cls: 'website-new' });
     const name = form.createEl('label', { text: 'Name' }).createEl('input', { attr: { type: 'text' } });
     const about = form.createEl('label', { text: 'About' }).createEl('textarea', { attr: { rows: '8' } });
@@ -214,7 +214,7 @@ class EditProfile extends Modal {
       });
       await this.plugin.writeNote(PROFILE, result);
       this.close();
-      new Notice('Profile を保存しました。');
+      new Notice('Profile saved.');
     }, 'mod-cta');
     name.focus();
     name.select();
@@ -230,8 +230,8 @@ class EditSource extends Modal {
     this.setTitle(this.path);
     const el = this.contentEl;
     el.createEl('p', { text: this.path === BIB
-      ? 'BibTeX の全エントリが公開対象です。'
-      : '経歴は web: true の行が説明も含めて公開されます。News と Softwares は published と homepage を両方 true にすると掲載されます。' });
+      ? 'All BibTeX entries will appear on the site.'
+      : 'Background entries marked web: true appear on the homepage with their descriptions. For News and Softwares, set both published and homepage to true.' });
     const box = el.createEl('textarea', { cls: 'website-source', attr: { rows: '17', spellcheck: 'false' } });
     box.value = this.previous;
     const actions = el.createDiv({ cls: 'website-actions' });
@@ -240,7 +240,7 @@ class EditSource extends Modal {
       const { text } = await this.plugin.call({ action: 'validate', path: this.path, text: box.value });
       await this.plugin.writeNote(this.path, { previous: this.previous, text });
       this.close();
-      new Notice(this.path + ' を保存しました。');
+      new Notice(this.path + ' saved.');
     }, 'mod-cta');
   }
 }
@@ -253,18 +253,18 @@ class ConnectPages extends Modal {
   onOpen() {
     this.setTitle('GitHub Pages');
     const el = this.contentEl;
-    el.createEl('p', { text: 'GitHub のユーザー名を入力すると公開先を設定できます。この画面ではまだ送信しません。' });
+    el.createEl('p', { text: 'Enter your GitHub username to set the destination. This step only saves the address on your computer.' });
     const input = el.createEl('input', { attr: { placeholder: 'GitHub username', maxlength: '39' } });
     const help = el.createEl('p');
-    input.oninput = () => { help.textContent = '専用の空リポジトリ ' + (input.value || 'username') + '.github.io を用意します。設定手順は Guide にあります。'; };
+    input.oninput = () => { help.textContent = 'Create an empty repository named ' + (input.value || 'username') + '.github.io for this site. See the publishing guide for setup instructions.'; };
     input.oninput();
     const actions = el.createDiv({ cls: 'website-actions' });
     button(actions, 'Cancel', () => this.close());
     button(actions, 'Save destination', async () => {
-      if (!/^[a-z0-9-]+$/i.test(input.value.trim())) throw Error('ユーザー名だけを入力してください。');
+      if (!/^[a-z0-9-]+$/i.test(input.value.trim())) throw Error('Enter only your GitHub username.');
       const { url } = await this.plugin.call({ action: 'set-url', url: 'https://' + input.value.trim() + '.github.io' });
       this.close();
-      new Notice('公開先を ' + url + ' に設定しました。準備ができたら Publish を押してください。', 9000);
+      new Notice('Destination set to ' + url + '. Click Publish… when you are ready to review the files.', 9000);
     }, 'mod-cta');
   }
 }
@@ -278,30 +278,30 @@ class ExportReview extends Modal {
     const { contentEl: el, plan: p } = this;
     this.setTitle(this.publish ? 'Confirm publication' : 'Export complete');
     el.createEl('p', { text: this.publish
-      ? '次の公開先に配信用ファイルを送ります。前回の公開内容は今回の書き出しで置き換わります。'
-      : 'publish フォルダに書き出しました。インターネットには送信していません。' });
+      ? 'Publishing will replace the previous site at this destination with the files listed below.'
+      : 'Exported to the local publish folder. Nothing was uploaded.' });
     if (this.publish) el.createEl('strong', { text: p.url });
-    el.createEl('p', { text: '記事 ' + p.posts.length + ' 件　写真 ' + p.photos + ' 枚　業績 ' + p.papers + ' 件' });
+    el.createEl('p', { text: `Posts (${p.posts.length}) · Photos (${p.photos}) · Publications (${p.papers})` });
     if (p.career?.length) {
       const rows = el.createEl('details');
       rows.open = this.publish;
-      rows.createEl('summary', { text: '公開する経歴 ' + p.career.length + ' 件' });
+      rows.createEl('summary', { text: `Public background entries (${p.career.length})` });
       for (const item of p.career) rows.createEl('div', { text: item });
     }
     for (const slug of p.posts) el.createEl('div', { text: '/blog/' + slug + '/' });
     if (p.originalImages.length) {
-      el.createEl('p', { cls: 'mod-warning', text: '変換できない画像には撮影場所などの情報が残ります。' });
+      el.createEl('p', { cls: 'mod-warning', text: 'These images could not be converted. The originals may include location data.' });
       for (const file of p.originalImages) el.createEl('div', { text: file });
     }
     const details = el.createEl('details');
-    details.createEl('summary', { text: '配信ファイル ' + p.files.length + ' 件' });
+    details.createEl('summary', { text: `Public files (${p.files.length})` });
     const list = details.createDiv({ cls: 'website-diff' });
     for (const file of p.files) list.createEl('code', { text: file });
     const actions = el.createDiv({ cls: 'website-actions' });
     button(actions, this.publish ? 'Cancel' : 'Close', () => this.close());
     button(actions, 'Open folder', () => this.plugin.openPath('publish'));
     if (this.publish) button(actions, 'Publish to GitHub', async () => {
-      if (this.plugin.pushing) throw Error('送信中です。');
+      if (this.plugin.pushing) throw Error('Publishing is already in progress.');
       this.plugin.pushing = true;
       try {
         const result = await this.plugin.call({ action: 'push', url: p.url, digest: p.digest });
@@ -570,7 +570,7 @@ module.exports = class WebsiteTools extends Plugin {
     this.node = (existsSync(runtime) && JSON.parse(require('node:fs').readFileSync(runtime, 'utf8')).node) || NODE;
     const openSearchConsole = async () => {
       const { url } = await this.call({ action: 'settings' });
-      if (!url) throw Error('先に公開 URL を設定してください。');
+      if (!url) throw Error('Set the public URL first.');
       await shell.openExternal('https://search.google.com/search-console/performance/search-analytics?resource_id=' +
         encodeURIComponent(url + '/'));
     };
@@ -710,11 +710,11 @@ module.exports = class WebsiteTools extends Plugin {
     if (error) throw Error(error);
   }
   async writeNote(path, { previous, text }) {
-    if (path !== PROFILE && path !== BIB) throw Error('編集できないファイルです。');
+    if (path !== PROFILE && path !== BIB) throw Error('This editor cannot open that file.');
     const { vault } = this.app;
     const file = vault.getFileByPath(path);
     const update = current => {
-      if (current !== previous) throw Error(path + ' が変更されました。開き直してください。');
+      if (current !== previous) throw Error(path + ' has changed. Reopen the file before editing.');
       return text;
     };
     if (file) return vault.process(file, update);
@@ -748,13 +748,13 @@ module.exports = class WebsiteTools extends Plugin {
     await this.flush();
     if (publish) {
       const profile = await this.call({ action: 'profile' });
-      if (profile.name === 'Your Name') throw Error('公開前に Profile で名前を変更してください。');
+      if (profile.name === 'Your Name') throw Error('Change your name in Profile before publishing.');
       const { url } = await this.call({ action: 'settings' });
       if (!url) return new ConnectPages(this).open();
       if (!/^https:\/\/[a-z0-9-]+\.github\.io$/i.test(url))
-        throw Error('独自ドメインの場合は Export から書き出してください。');
+        throw Error('Use Export to publish to a custom domain.');
     }
-    const progress = new Notice('WebsiteCMS · 書き出しています…', 0);
+    const progress = new Notice('WebsiteCMS · Exporting…', 0);
     try {
       const report = await this.call({ action: 'export' });
       new ExportReview(this, report, publish).open();
@@ -762,7 +762,7 @@ module.exports = class WebsiteTools extends Plugin {
   }
   call(request, keepAlive) {
     if (!this.node || !existsSync(this.node) || !existsSync(join(this.project, 'node_modules/yaml')) || !existsSync(join(this.project, 'cms/plugin/obsidian.mjs')))
-      throw Error('Setup.command を実行し、WebsiteCMS フォルダを保管庫として開いてください。');
+      throw Error('Run Setup.command and open the WebsiteCMS folder as a vault.');
     return new Promise((resolve, reject) => {
       const child = spawn(this.node, ['cms/plugin/obsidian.mjs'], {
         cwd: this.project,

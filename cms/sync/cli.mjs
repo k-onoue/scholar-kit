@@ -6,21 +6,21 @@ try {
   const state = readSource();
   if (cmd === 'preview') {
     const originalImages = [];
-    console.log('ローカルプレビュー（Ctrl+C で終了）', await preview(state, args[0], false, originalImages));
-    for (const path of originalImages) console.warn('WebP に変換できないため元の形式で使用します', path);
+    console.log('Local preview (press Ctrl+C to stop)', await preview(state, args[0], false, originalImages));
+    for (const path of originalImages) console.warn('WebP conversion failed. Using the original image for', path);
   } else {
     const { diff, stamp, pdf, format, originalImages } = plan(state);
-    console.log('Obsidian → サイト', state.base);
-    for (const path of originalImages) console.warn('元の画像を撮影情報も含めて書き出します', path);
-    for (const key of format) console.log('整形', key, '（Obsidian）');
+    console.log('Obsidian → website', state.base);
+    for (const path of originalImages) console.warn('Exporting the original image with any embedded metadata from', path);
+    for (const key of format) console.log('Format', key, '(Obsidian)');
     for (const key of diff.write) console.log('+', key);
     for (const key of diff.remove) console.log('-', key);
-    if (pdf) console.log('+', pdfPath, '（ローカルのみ）');
+    if (pdf) console.log('+', pdfPath, '(local only)');
     if (!format.length && !diff.write.length && !diff.remove.length && !pdf)
-      console.log('書き出し済みです');
+      console.log('The local export is up to date.');
     if (cmd === 'sync') {
       await sync(state, stamp, args.includes('--allow-removals'));
-      console.log('ローカルへの書き出し完了。公開操作はしていません。');
+      console.log('Local export complete. Nothing was published.');
     }
   }
 } catch (error) {

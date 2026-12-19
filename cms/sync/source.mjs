@@ -25,13 +25,13 @@ export const postFolder = 'Articles';
 export function inside(base, path) {
   const full = resolve(base, path);
   const rel = relative(base, full);
-  check(rel && !rel.startsWith('..') && !rel.startsWith('/'), '対象外のパス ' + path);
+  check(rel && !rel.startsWith('..') && !rel.startsWith('/'), 'Path outside the allowed folder or invalid path at ' + path);
   let current = base;
   for (const part of rel.split('/')) {
     current = join(current, part);
     check(
       !lstatSync(current, { throwIfNoEntry: false })?.isSymbolicLink(),
-      'リンク経由の読み書きは禁止です ' + path,
+      'Cannot read or write through a symbolic link at ' + path,
     );
   }
   return full;
@@ -46,16 +46,16 @@ export function atomic(file, data, mode) {
 
 export function note(path, source) {
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)([\s\S]*)$/);
-  check(match, path + ' の先頭にプロパティが必要です');
+  check(match, path + ' must start with a properties block.');
   const doc = parseDocument(match[1]);
-  check(!doc.errors.length && !doc.warnings.length, path + ' の YAML を確認してください');
+  check(!doc.errors.length && !doc.warnings.length, path + ' contains invalid YAML.');
   const meta = doc.toJS({ maxAliasCount: 0 });
-  check(meta && typeof meta === 'object' && !Array.isArray(meta), path + ' のプロパティが不正です');
+  check(meta && typeof meta === 'object' && !Array.isArray(meta), path + ' has invalid properties.');
   return { path, meta, body: match[2] };
 }
 
 export function readSource(base = vault, project = root) {
-  check(!lstatSync(base).isSymbolicLink(), 'WebsiteCMS には実フォルダを指定してください');
+  check(!lstatSync(base).isSymbolicLink(), 'Choose the actual WebsiteCMS folder. Symbolic links are unsupported.');
   const revisions = [];
   function readText(path) {
     const source = readFileSync(inside(base, path), 'utf8');
@@ -72,7 +72,7 @@ export function readSource(base = vault, project = root) {
   const posts = readdirSync(inside(base, postFolder), { recursive: true, withFileTypes: true })
     .filter((f) => f.name.endsWith('.md') && !relative(base, f.parentPath ?? f.path).split('/').includes('images'))
     .map((f) => {
-      check(f.isFile(), '原稿は通常ファイルにしてください ' + f.name);
+      check(f.isFile(), 'Expected a regular file for ' + f.name);
       return read(relative(base, join(f.parentPath ?? f.path, f.name)));
     })
     .sort(
@@ -84,11 +84,11 @@ export function readSource(base = vault, project = root) {
 }
 
 function publicText(text, path) {
-  check(typeof text === 'string' && text.trim(), path + ' の本文または必須項目が空です');
+  check(typeof text === 'string' && text.trim(), path + ' has an empty body or required field.');
   requireNoEmail(text, path);
   check(
     !/%%|\[\[|<!--|(?:obsidian|file|javascript):|\/Users\/|>\s*\[!(?:inbox|resolved)\]/i.test(text),
-    path + ' に内部リンク、コメント、またはローカルのパスが残っています',
+    path + ' contains an internal link, a comment or a local path.',
   );
   return text.trim();
 }
@@ -98,14 +98,14 @@ function date(value, path) {
       /^\d{4}-\d\d-\d\d$/.test(value) &&
       !isNaN(Date.parse(value)) &&
       new Date(value).toISOString().slice(0, 10) === value,
-    path + ' の日付を確認してください',
+    path + ' contains an invalid date.',
   );
   return value;
 }
 function articleBody(state, n, files, originals) {
   const { slug } = n.meta;
   const owner = basename(n.path, '.md');
-  const imageHint = n.path + ' の画像は images/' + owner + '/ に置いてください';
+  const imageHint = 'Store images for ' + n.path + ' in images/' + owner + '/';
   const links = new Map();
   const used = new Set();
   const body = n.body
@@ -142,7 +142,7 @@ function articleBody(state, n, files, originals) {
     !/\]\((?!https?:\/\/|#|\/(?!\/))|\]\([^)]*\.md(?:[)#?])|<\/?(?:script|svelte:|iframe|style)\b|\{@(?:html|render)/i.test(
       body,
     ),
-    n.path + ' のリンクまたは埋め込みを確認してください',
+    n.path + ' contains an invalid link or embed.',
   );
   return body;
 }
@@ -156,7 +156,7 @@ export function compile(state, previewSlug, originals = []) {
     links: profile.web.links,
     career: profile.web.career,
   };
-  check(!/\]\((?!https?:\/\/|#|\/(?!\/))/.test(home.about), 'About のリンクを確認してください');
+  check(!/\]\((?!https?:\/\/|#|\/(?!\/))/.test(home.about), 'Check the links in About.');
   for (const link of home.links) publicText(link.label, profilePath + ' links');
   for (const [section, entries] of Object.entries(home.career)) {
     for (const { period, title, organization, description } of entries) {
@@ -176,20 +176,20 @@ export function compile(state, previewSlug, originals = []) {
       const preview = kind === 'posts' && previewSlug && previewSlug === m.slug;
       check(
         typeof m.published === 'boolean' && !Object.hasOwn(m, 'status'),
-        n.path + ' の公開設定は published: true または published: false に統一してください',
+        n.path + ' must specify published: true or published: false.',
       );
       if (!m.published && !preview) continue;
       if (preview) foundPreview = true;
       check(
         typeof m.homepage === 'boolean' && (m.pinned == null || typeof m.pinned === 'boolean'),
-        n.path + ' の homepage または pinned はチェックボックスです',
+        n.path + ' requires true or false for the homepage and pinned checkboxes.',
       );
       if (kind !== 'posts' && !m.homepage) continue;
       if (!preview && m.homepage && m.pinned) pinned++;
       const start = date(m.date, n.path);
       if (kind === 'news') {
         const end = m.end_date ? date(m.end_date, n.path) : null;
-        check(!end || start <= end, n.path + ' の期間が逆です');
+        check(!end || start <= end, n.path + ' has an end date before its start date.');
         news.push({
           date: end ? start + '--' + end : start,
           content: publicText(m.title, n.path),
@@ -209,7 +209,7 @@ export function compile(state, previewSlug, originals = []) {
         const { slug } = m;
         check(
           typeof slug === 'string' && /^[a-z0-9][a-z0-9_-]*$/.test(slug) && !slugs.has(slug),
-          n.path + ' の slug が不正または重複しています',
+          n.path + ' has an invalid or duplicate slug.',
         );
         slugs.add(slug);
         const meta = {
@@ -224,7 +224,7 @@ export function compile(state, previewSlug, originals = []) {
         if (m.lang) meta.lang = publicText(m.lang, n.path);
         check(
           Array.isArray(meta.tags) && meta.tags.every((t) => publicText(t, n.path)),
-          n.path + ' のタグが不正です',
+          n.path + ' contains invalid tags.',
         );
         files.set(
           'site/content/posts/' + slug + '.md',
@@ -232,9 +232,9 @@ export function compile(state, previewSlug, originals = []) {
         );
       }
     }
-    check(pinned <= 1, (lists[kind] ?? postFolder) + ' の先頭固定は1件にしてください');
+    check(pinned <= 1, (lists[kind] ?? postFolder) + ' allows only one pinned entry.');
   }
-  check(!previewSlug || foundPreview, 'プレビューする記事が見つかりません');
+  check(!previewSlug || foundPreview, 'Could not find the post to preview.');
   if (profile.yaml) files.set(cvPath, profile.yaml);
   files.set(bibliographyPath, state.bib);
   files.set('site/content/home.json', json(home));

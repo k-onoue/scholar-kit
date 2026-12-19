@@ -1,19 +1,19 @@
-# エージェントへの指示
+# Agent instructions
 
-[[Admin|Admin に戻る]]　·　[[AGENTS/guide|操作ガイド]]　·　[[AGENTS/architecture|構成]]　·　[[AGENTS/development|開発時の手順]]
+[Back to Admin](../Admin.md) · [Editing guide](guide.md) · [Architecture](architecture.md) · [Development](development.md)
 
-ここには、エージェントに変更を頼むときの作業範囲と公開前の確認事項を書いています。自分のサイトで守ってほしいルールがあれば、このノートに追記できます。
+This note tells coding agents what they can change and what to check before publishing. Add any rules specific to your site here.
 
-このテンプレートは、初めて使う人が名前と自己紹介だけでサイトを確認できることを優先します。変更前に [構成](architecture.md) と対象のファイルを確認してください。
+Keep the first preview simple. A new user should be able to preview a site with just a name and a short bio. Read the [architecture guide](architecture.md) and inspect the relevant files before editing.
 
-## 編集の範囲
+## Scope
 
-- 開発中のプロジェクト内で作業します。別の保管庫、既存のサイト、端末全体の設定に変更を加えません。
-- 配布用には架空のプロフィールと、使用許可を得た見本の写真を使います。写真の位置情報や元のファイル名、個人の原稿、識別子、認証情報、検証用ファイル、解析先、ローカルの絶対パスは含めません。
-- 個人利用中のコピーでは編集済みの原稿を保護します。構造を変えるときは既存データの移行とテストも用意します。
-- プレビュー、公開、CV は分離します。下書き、CV の連絡先、プラグイン設定が送信対象に入らないことを確認します。外部公開やリモートへの送信は依頼された範囲で行います。
-- 導入に新しい必須ソフトを足す前に、標準機能だけで使う場合への影響を確認します。手順の変更は `WebsiteCMS/AGENTS/` に反映し、[AGENTS.md](../../AGENTS.md) は索引に保ちます。
+- Work inside the current project. Leave other Obsidian vaults, existing sites and system settings alone.
+- Use fictional profiles and photos cleared for distribution in the template. Remove location metadata and original photo filenames. Exclude personal drafts, account identifiers, credentials, verification files, analytics destinations and absolute local paths.
+- Protect existing content in personal copies. When changing the data structure, include a migration for existing content and tests for it.
+- Keep previews, publishing and CV generation separate. Check that public output excludes drafts, CV contact details and plugin settings. Publish or push to a remote only within the scope of the user's request.
+- Before adding a required dependency, check how it affects people using only the basic site. Document workflow changes in `WebsiteCMS/AGENTS/` and keep [AGENTS.md](../../AGENTS.md) as an index.
 
-## 変更を確認する
+## Verification
 
-[開発時の手順](development.md) に従って、変更した機能と公開範囲を検証します。配布前には [公開手順](publishing.md) も確認します。
+Follow the [development guide](development.md) to test the affected features and check the public output. Review the [publishing guide](publishing.md) before distributing the template.

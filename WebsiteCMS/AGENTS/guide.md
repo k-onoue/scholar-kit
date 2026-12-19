@@ -1,26 +1,26 @@
-# WebsiteCMS の使い方
+# Edit your site in WebsiteCMS
 
-[Admin](../Admin.md) の **Profile** で名前と自己紹介を保存し、**Preview** で確認します。この時点ではインターネットに公開されません。
+Open [Admin](../Admin.md) in Reading view. Use **Profile** to save your name and bio, then click **Preview**. The preview stays on your computer.
 
-## 最初のページ
+## Your first page
 
-1. **Profile** の Name と About を書き換え、Save を押します。自己紹介には段落、強調、リンクが使えます。メールアドレスは CV だけに記入します。
-2. **Preview** を開きます。編集を続けたら Refresh を押します。
-3. **Export** を押すと配信用フォルダができます。Open folder で中身を確認できます。別のサービスで公開する場合はこの中身だけを渡してください。
-4. GitHub Pages に公開する場合は下の「公開する」を参照してください。
+1. In **Profile**, edit **Name** and **About** and click **Save**. Your bio can include paragraphs, emphasis and links. Keep your email address in the CV contact field.
+2. Click **Preview**. After you edit the site, click **Refresh** to see the changes.
+3. Click **Export** to create the public files. Choose **Open folder** to inspect them. If you use a different hosting service, upload only the contents of this folder.
+4. To use GitHub Pages, follow the [publishing steps](#Publishing).
 
-## 経歴を編集する
+## Background
 
-Admin → **Profile.yaml** から `cv` の一覧を編集します。最初に入っている経歴は架空の見本です。表示する順に上から並べます。
+Open **Profile.yaml** in Admin and edit the lists under `cv`. The template starts with fictional entries. List yours in the order you want them to appear.
 
-| ホームと CV の見出し | 一覧 | 項目名 |
+| Section | List | What to enter |
 | --- | --- | --- |
-| Experience（職歴） | `experience` | `position` に役職 |
-| Education（学歴） | `education` | `degree` に学位・課程 |
-| Awards（受賞歴） | `awards` | `title` に賞名 |
-| Grants（研究助成） | `grants` | `title` に助成名 |
+| Experience | `experience` | Your job title in `position` |
+| Education | `education` | Your degree or program in `degree` |
+| Awards | `awards` | The name of the award in `title` |
+| Grants | `grants` | The name of the grant in `title` |
 
-すべての項目に `period`（年または期間）と `organization`（所属先・授与団体・助成機関）を入力します。論文題目や研究課題などの補足は `description` に箇条書きで追加できます。
+Give each entry a `period` (a year or date range) and an `organization` (the institution, awarding body or funder). Use a `description` list for details such as a thesis title or research project.
 
 ```yaml
   grants:
@@ -32,49 +32,51 @@ Admin → **Profile.yaml** から `cv` の一覧を編集します。最初に�
       web: true
 ```
 
-- `web: true` の行は説明も含めてホームと CV の両方に載ります。ホームの **Background** から最初の経歴に移動できます。
-- `web: false` または指定なしで CV のみに残せます。両方から消す場合は行を削除し、空の一覧には `[]` を使います。
-- ホームには CV の連絡先、研究関心、言語、PDF は出ません。経歴がすべて非公開なら Background も表示されません。
+- Set `web: true` to include the entry and its description on both the homepage and the CV. **Background** in the navigation jumps to the first visible entry.
+- Set `web: false` or omit `web` to keep an entry in the CV only. Delete the entry to remove it from both places. Use `[]` for an empty list.
+- The homepage omits **Background** when all entries are private. CV contact details, research interests, languages and the PDF stay off the site.
 
-**Preview** でホームを確認します。PDF の作成には [CV の準備](options.md#CV%20を%20PDF%20にする) が必要です。
+Check the homepage with **Preview**. To generate a PDF, follow the [CV setup instructions](options.md#CV).
 
-## 見本の写真と記事を差し替える
+## Samples
 
-初期状態では、ホームの写真 3 枚と、写真 2 枚を載せた [[Articles/20251018_riverside|秋の川辺で見つけたもの]] が公開対象です。**Preview** でホームを開き、Posts から記事を読めます。
+The first export includes three homepage photos and two photos in [An Autumn Walk by the River](../Articles/20251018_riverside.md). Open **Preview** and select the post under **Posts**.
 
-- ホームの写真は **Photos** で開くフォルダの `sample-*.webp` です。自分の写真に入れ替えるか、不要な写真をフォルダの外に移します。
-- 記事の写真は `Articles/images/20251018_riverside/` にあります。記事に貼り付けた写真だけが、その記事と一緒に書き出されます。
-- 見本の記事を手元に残して非公開にするには、Admin の表で **Published** をオフにします。**Home** だけをオフにしても個別 URL は公開されます。
+- Click **Photos** to find the three `sample-*.webp` files. Replace them with your own photos or move them out of the folder.
+- The sample post uses photos in `Articles/images/20251018_riverside/`. Only images referenced in a post are exported with it.
+- To keep the sample post locally, clear **Published** in the Admin table. Clearing **Home** alone leaves the post accessible at its public URL.
 
-## 記事を書く
+## Posts
 
-- **New Draft** で Posts を選び、タイトルを入力します。Slug は記事の URL の末尾です。英数字の短い名前に日付が付きます。日本語だけのタイトルでは、空欄なら日付と post が使われます。公開後は同じ値を使います。
-- 画像は記事に貼り付けるか Finder からドロップします。Photos ボタンの写真はホーム用です。
-- **Preview Post** はその記事を含めて表示します。公開するには Admin の表で Published をオンにします。Home だけを外すと一覧には出ませんが、個別 URL は読めます。
-- Pinned は先頭固定です。公開する記事のうち 1 件だけに指定できます。非公開に戻すには Published を外して公開し直します。
+1. Click **New Draft**, select **Posts** and enter a title. The slug is the last part of the post URL. ScholarKit adds the date to a short name. If you leave the slug blank, ScholarKit derives it from the title and falls back to `post` if the title yields no Latin letters or digits. Keep the slug stable after publishing to preserve links.
+2. Write in the new note. New posts use `lang: en` by default. For a post in another language, change the `lang` property to its language code, such as `ja` for Japanese. Paste images directly into the post or drag them in from Finder. The **Photos** button opens the separate homepage collection.
+3. Click **Preview Post** to see the post while it is still a draft.
+4. In Admin, check **Published** to include the post in the next public build. Check **Home** to list it on the homepage. You can mark one published post as **Pinned** to keep it first.
 
-## 写真・業績・お知らせ
+To take a post down, clear **Published** and publish the site again.
 
-- **Photos** の直下に置いた WebP、PNG、JPEG、GIF、AVIF は全てホームに載ります。位置情報を含む写真は事前に確認してください。
-- [Favicon](../favicon.png) は正方形の PNG に差し替えます。512 × 512 px 以上を推奨します。
-- **Publications** に書いた BibTeX は全件掲載対象です。ファイルが空なら欄は表示されません。
-- **New Draft** から News、Softwares も作れます。Profile.yaml の対象項目を編集し、published と homepage を両方 true にすると掲載できます。日付は YYYY-MM-DD です。
-- 記事画像は WebP に変換します。変換できない場合は原本をそのまま使い、公開確認画面にファイル名を表示します。撮影情報が残り、形式によっては一部のブラウザで表示できません。
+## Photos, publications and updates
 
-## 公開する
+- **Photos** includes every WebP, PNG, JPEG, GIF and AVIF file directly inside the folder. Check the files for location data before adding them.
+- Replace [favicon.png](../favicon.png) with a square PNG. We recommend at least 512 × 512 pixels.
+- **Publications** includes every BibTeX entry. Leave the file empty to hide the section.
+- In **New Draft**, select **News** or **Softwares**. Edit the entry in **Profile.yaml** and set both `published` and `homepage` to `true` to display it. Use `YYYY-MM-DD` for dates.
+- ScholarKit converts post images to WebP when possible. If conversion fails, the original file goes into the export and its name appears during review. Check the original for location metadata and confirm that your browser can display the format.
 
-1. GitHub 上で自分のユーザー名に合わせた公開リポジトリを空で作ります。例は username.github.io です。README やライセンスを追加せず、このサイト専用にします。
-2. Git の認証を準備します。[公開手順](publishing.md) に Mac での設定方法があります。
-3. **Publish…** に GitHub ユーザー名を入力し、Save destination を押します。この段階では送信しません。
-4. ホームと記事を確認し、**Publish…** を再度押します。URL と公開予定の一覧を確認し、**Publish to GitHub** で送信します。
-5. 初回は GitHub の Settings → Pages で Deploy from a branch、main、/(root) を選びます。デプロイ後に公開ページを確認します。
+## Publishing
 
-**下書きと元原稿のバックアップは別途必要です。** プロジェクト全体の非公開バックアップを保存してください。公開履歴に入ったファイルは、掲載を取り消しても履歴に残ることがあります。
+1. Create an empty public GitHub repository dedicated to this site. Use your GitHub username in place of `username` in `username.github.io`. Leave the README and license options unchecked.
+2. Set up Git authentication using the [publishing guide](publishing.md).
+3. Click **Publish…**, enter your GitHub username and click **Save destination**. This saves the address locally.
+4. Check the homepage and posts. Click **Publish…** again, review the URL and files, then click **Publish to GitHub** to send them.
+5. The first time, go to **Settings → Pages** on GitHub and select **Deploy from a branch**, `main` and `/(root)`. Save and check the public site after deployment.
 
-CV やアクセス解析を使うときは [任意の機能](options.md) を参照してください。
+**Keep a separate private backup of the whole project, including drafts and source files.** Files you remove from the live site may remain in its public Git history.
 
-## うまくいかないとき
+See [optional features](options.md) for CV generation and analytics.
 
-ボタンが見えない場合は閲覧モードと WebsiteCMS プラグインを確認します。記事一覧がなければコアプラグインの Bases を有効にします。プレビューでエラーが出たら、表示されたファイルと項目を確認します。再セットアップでは原稿を上書きしません。
+## Troubleshooting
 
-[Admin に戻る](../Admin.md)
+If buttons are missing, check Reading view and the WebsiteCMS plugin. If the posts table is missing, enable the Bases core plugin. If a preview fails, check the file and field in the error message. You can rerun setup without overwriting your work.
+
+[Back to Admin](../Admin.md)

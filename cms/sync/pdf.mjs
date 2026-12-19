@@ -46,15 +46,15 @@ export function pdfPlan(project, diff) {
 
 // Keep private fields, logs and intermediate files outside the web build.
 export async function renderCV(state, preview = false) {
-  if (!state.profile.yaml) throw Error('CV は任意です。examples/Profile-with-CV.yaml を参照してください。');
+  if (!state.profile.yaml) throw Error('CV generation is optional. See examples/Profile-with-CV.yaml to set it up.');
   const cwd = mkdtempSync(join(tmpdir(), 'website-cv-'));
   const options = { cwd, timeout: 60000, maxBuffer: 4 * 1024 * 1024 };
-  let step = 'Hanken Grotesk と FontTools の設定';
+  let step = 'the Hanken Grotesk and FontTools setup';
   try {
     const dir = inside(state.project, 'cv');
     await run('sh', ['scripts/prepare-fonts.sh'], { ...options, cwd: dir });
     symlinkSync(inside(dir, 'fonts'), join(cwd, 'fonts'), 'dir');
-    step = 'CV のデータと Python 環境';
+    step = 'the CV data and Python environment';
     for (const path of inputs) copyFileSync(inside(state.project, path), join(cwd, basename(path)));
     const photo = inside(state.project, 'cv/profile.pdf');
     if (existsSync(photo)) copyFileSync(photo, join(cwd, 'profile.pdf'));
@@ -63,7 +63,7 @@ export async function renderCV(state, preview = false) {
     const python = join(state.project, '.venv/bin/python');
     if (existsSync(python)) await run(python, ['render_cv.py'], options);
     else await run('uv', ['run', '--project', state.project, 'python', 'render_cv.py'], options);
-    step = 'CV の記入内容と XeLaTeX・latexmk の設定';
+    step = 'the CV entries and the XeLaTeX and latexmk setup';
     await run(
       'latexmk',
       [
@@ -78,7 +78,7 @@ export async function renderCV(state, preview = false) {
     );
     const pdf = join(cwd, basename(pdfPath));
     if (!preview) return readFileSync(pdf);
-    step = 'プレビュー用の pdftoppm（Poppler）';
+    step = 'the pdftoppm command from Poppler for CV previews';
     await run('pdftoppm', ['-r', '120', '-png', pdf, 'page'], options);
     const pages = readdirSync(cwd)
       .filter((p) => /^page-\d+\.png$/.test(p))
@@ -86,7 +86,7 @@ export async function renderCV(state, preview = false) {
     if (!pages.length) throw Error();
     return pages.map((p) => readFileSync(join(cwd, p), 'base64'));
   } catch {
-    throw Error('CV を生成できませんでした。' + step + 'を確認してください。');
+    throw Error('Could not generate the CV. Check ' + step + '.');
   } finally {
     rmSync(cwd, { recursive: true, force: true });
   }

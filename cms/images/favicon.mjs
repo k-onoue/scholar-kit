@@ -39,7 +39,7 @@ export async function generateFavicons(project, source = inside(project, 'Websit
       size, await image.clone().resize(size, size, { fit: 'cover' }).png().toBuffer(),
     ])));
   } catch (cause) {
-    throw Error('WebsiteCMS/favicon.png に読み込める PNG 画像を指定してください。', { cause });
+    throw Error('Use a readable PNG file for WebsiteCMS/favicon.png.', { cause });
   }
 
   const output = (name, bytes) => atomic(inside(project, 'site/static/' + name), bytes);

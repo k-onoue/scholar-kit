@@ -21,18 +21,18 @@ export function manifest(files) {
 
 export function verifySnapshot(root) {
   const prior = JSON.parse(readFileSync(inside(root, lock), 'utf8'));
-  check(Object.hasOwn(prior, bibliographyPath), '書き出し記録に不足があります ' + bibliographyPath);
+  check(Object.hasOwn(prior, bibliographyPath), 'The export record is missing ' + bibliographyPath);
   for (const name of ['home', 'news', 'software']) {
-    check(Object.hasOwn(prior, 'site/content/' + name + '.json'), '書き出し記録に不足があります ' + name);
+    check(Object.hasOwn(prior, 'site/content/' + name + '.json'), 'The export record is missing ' + name);
   }
   for (const [path, digest] of Object.entries(prior)) {
     check(
       managed(path) && hash(readFileSync(inside(root, path))) === digest,
-      'サイト側の変更を確認してください ' + path,
+      'Review the changes to the generated file at ' + path,
     );
     if (path.endsWith('.md')) {
       const n = note(path, readFileSync(inside(root, path), 'utf8'));
-      check(n.meta.published === true, '下書きの混入 ' + path);
+      check(n.meta.published === true, 'Found a draft in the export at ' + path);
     }
   }
   for (const dir of ['site/content/posts', 'site/static/blog']) {
@@ -41,7 +41,7 @@ export function verifySnapshot(root) {
     for (const f of readdirSync(full, { recursive: true, withFileTypes: true })) {
       if (f.name === '.DS_Store' || f.isDirectory()) continue;
       const path = join(f.parentPath ?? f.path, f.name).slice(join(root, '/').length);
-      check(Object.hasOwn(prior, path), '管理外のファイルです ' + path);
+      check(Object.hasOwn(prior, path), 'Found an unmanaged file at ' + path);
     }
   }
   return prior;
@@ -50,7 +50,7 @@ export function changes(root, files) {
   // A fresh download has no generated snapshot. Never adopt unknown files.
   if (!existsSync(inside(root, lock))) {
     for (const path of files.keys()) {
-      check(!existsSync(inside(root, path)), '書き出し先に既存データがあります ' + path);
+      check(!existsSync(inside(root, path)), 'Existing data at the export destination prevents writing ' + path);
     }
     return { write: [...files.keys()], remove: [] };
   }
@@ -63,11 +63,11 @@ export function changes(root, files) {
 }
 export function writeSnapshot(root, files, plan = { write: [...files.keys()], remove: [] }) {
   for (const path of plan.write) {
-    check(managed(path), '書き出し対象外 ' + path);
+    check(managed(path), 'Cannot export to an unmanaged path at ' + path);
     atomic(inside(root, path), files.get(path));
   }
   for (const path of plan.remove) {
-    check(managed(path), '削除対象外 ' + path);
+    check(managed(path), 'Cannot remove an unmanaged file at ' + path);
     rmSync(inside(root, path));
   }
   atomic(inside(root, lock), json(manifest(files)));

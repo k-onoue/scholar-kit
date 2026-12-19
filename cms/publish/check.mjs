@@ -20,7 +20,7 @@ export function inspectPublic(dir, state) {
   const items = [];
   function walk(path = '') {
     const folder = join(dir, path);
-    check(lstatSync(folder).isDirectory(), '公開先にリンクを使えません。');
+    check(lstatSync(folder).isDirectory(), 'The export folder cannot be a symbolic link.');
     for (const f of readdirSync(folder, { withFileTypes: true })) {
       const name = path + f.name;
       if (f.name === '.DS_Store') continue;
@@ -29,12 +29,12 @@ export function inspectPublic(dir, state) {
       const page = posts.includes(slug) && (asset === 'index.html' || imageName.test(asset));
       const bundle = /^_app\/[\w./~-]+\.(?:js|json|css|woff2?|ttf|eot|svg|png|jpg|jpeg|webp|avif|gif)$/i.test(name);
       check(f.isFile() && !name.split('/').some(x => x === '.git') && (rootFiles.has(name) || page || bundle),
-        '公開対象外のファイルが含まれています ' + name);
+        'Unexpected file in the public export at ' + name);
       const bytes = readFileSync(join(dir, name));
       if (/\.(?:html|js|json|css|xml|txt)$/.test(name)) {
         const text = bytes.toString('utf8');
         check(!addresses.some(a => text.includes(a)) && !text.includes(state.base) && !text.includes(state.project),
-          '公開ファイルに非公開の情報が見つかりました ' + name);
+          'Private information found in ' + name);
       }
       items.push([name, hash(bytes)]);
     }
@@ -42,12 +42,12 @@ export function inspectPublic(dir, state) {
   walk();
   const names = items.map(([path]) => path);
   for (const file of ['index.html', '.nojekyll', ...posts.map(slug => 'blog/' + slug + '/index.html')])
-    check(names.includes(file), 'ページを生成できませんでした ' + file);
+    check(names.includes(file), 'Missing required output file at ' + file);
   return { files: names.sort(), posts, digest: hash(json(items.sort())) };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const state = readSource();
   const result = inspectPublic(join(state.project, 'publish'), state);
-  console.log('公開ファイル ' + result.files.length + ' 件、記事 ' + result.posts.length + ' 件');
+  console.log(`Public files (${result.files.length}) · Posts (${result.posts.length})`);
 }

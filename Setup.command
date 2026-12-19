@@ -5,32 +5,32 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 fail() {
   echo
   echo "$1"
-  echo "手順は WebsiteCMS/AGENTS/installation.md を参照してください。"
-  if [[ -t 0 ]]; then read -r "?Return で閉じます。"; fi
+  echo "See WebsiteCMS/AGENTS/installation.md for setup instructions."
+  if [[ -t 0 ]]; then read -r "?Press Return to close."; fi
   exit 1
 }
 
-echo "ScholarKit · 初回セットアップ"
+echo "ScholarKit · First-time setup"
 if [[ "$(uname)" == Darwin && ! -d /Applications/Obsidian.app && ! -d "$HOME/Applications/Obsidian.app" ]]; then
-  echo "Obsidian が見つかりません。https://obsidian.md/download からインストールしてください。"
+  echo "Obsidian was not found. Download it from https://obsidian.md/download and install it in Applications."
   if [[ -t 0 ]]; then open 'https://obsidian.md/download'; fi
 fi
 if ! command -v npm >/dev/null || ! command -v node >/dev/null ||
    ! node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>=24||(a===22&&b>=12)?0:1)'; then
   if [[ -t 0 && "$(uname)" == Darwin ]]; then open 'https://nodejs.org/'; fi
-  fail "Node.js の LTS 版を入れてから、もう一度 Setup.command を開いてください。"
+  fail "Install the LTS release of Node.js, then open Setup.command again."
 fi
 
-echo "1/2  サイトのライブラリを準備します。"
-npm ci --no-audit --no-fund || fail "インターネット接続と Node.js を確認して、再実行してください。"
-echo "2/2  WebsiteCMS プラグインを入れます。"
-npm run setup || fail "上に表示されたファイル名と内容を確認してください。"
+echo "1/2  Installing site dependencies…"
+npm ci --no-audit --no-fund || fail "Check your internet connection and Node.js installation, then try again."
+echo "2/2  Installing the WebsiteCMS plugin…"
+npm run setup || fail "Check the file and error message above."
 echo
-echo "準備ができました。Obsidian で「保管庫としてフォルダを開く」を選び、次のフォルダを開きます。"
+echo "Setup complete. In Obsidian, choose “Open folder as vault” and select this folder."
 echo "  $PWD/WebsiteCMS"
-echo "設定 → コミュニティプラグイン → WebsiteCMS を有効にして、Admin を開いてください。"
+echo "Enable WebsiteCMS under Settings → Community plugins, then open Admin in Reading view."
 if [[ -t 0 && "$(uname)" == Darwin ]]; then
   open -R "$PWD/WebsiteCMS"
   if [[ -d /Applications/Obsidian.app || -d "$HOME/Applications/Obsidian.app" ]]; then open 'obsidian://choose-vault'; fi
-  read -r "?Return で閉じます。"
+  read -r "?Press Return to close."
 fi

@@ -1,47 +1,47 @@
-# ScholarKit の構成
+# How ScholarKit works
 
-[[Admin|Admin に戻る]]　·　[[AGENTS/agent-instructions|エージェントへの指示]]　·　[[AGENTS/guide|操作ガイド]]
+[Back to Admin](../Admin.md) · [Agent instructions](agent-instructions.md) · [Editing guide](guide.md)
 
-ScholarKit はサイト全体のテンプレート名です。原稿と管理画面は、Obsidian の保管庫 [WebsiteCMS](../) にあります。Obsidian はこのフォルダだけを開きます。開発時はプロジェクト全体を開きます。
+ScholarKit is the complete website template. Open only the [WebsiteCMS](../) folder in Obsidian to edit content and use Admin. Open the entire project in your code editor or coding agent for development.
 
-文書の原本は `WebsiteCMS/AGENTS/` にあります。Obsidian の閲覧モードでは、WebsiteCMS プラグインが保管庫外のソースファイルへのリンクを Finder で表示し、PDF は直接開きます。
+The documentation lives in `WebsiteCMS/AGENTS/`. In Obsidian's Reading view, the WebsiteCMS plugin reveals source files outside the vault in Finder and opens local PDFs directly.
 
 ```mermaid
 flowchart TD
-    A["WebsiteCMS / Admin"] --> B["Profile.yaml・Articles・Photos・publications.bib・favicon.png"]
-    B --> C["公開指定と入力内容を確認"]
-    C --> D["プレビュー用の一時サイト"]
-    C --> E["公開用に再生成"]
-    D --> F["Preview / Preview Post"]
-    E --> G["Export / publish"]
-    G --> H{"送信先とファイルを確認"}
-    H -->|承認| I["専用の GitHub Pages"]
-    H -->|キャンセル| J["手元に保存"]
-    B --> K["任意の CV 生成"]
-    K --> L["手元の PDF"]
+    A["WebsiteCMS / Admin"] --> B["Profile.yaml, Articles, Photos, publications.bib and favicon.png"]
+    B --> C["Validate input and check visibility"]
+    C --> D["Build a temporary site"]
+    C --> E["Rebuild the public site"]
+    D --> F["Preview or Preview Post"]
+    E --> G["Export to publish/"]
+    G --> H{"Review destination and files"}
+    H -->|Publish| I["Dedicated GitHub Pages repository"]
+    H -->|Cancel| J["Keep files locally"]
+    B --> K["Generate CV if requested"]
+    K --> L["Local PDF"]
 ```
 
-| 場所 | 役割 |
+| Location | Purpose |
 | --- | --- |
-| [WebsiteCMS/AGENTS](agent-instructions.md) | 操作ガイド、設計、エージェントへの指示。公開ファイルには含めない |
-| [WebsiteCMS/Admin.md](../Admin.md) | 管理ノート。ボタンは専用プラグイン、チェックボックスは Bases が表示する |
-| [WebsiteCMS/Profile.yaml](../Profile.yaml) | 名前と自己紹介、News、Links、CV、Softwares。職歴・学歴・受賞歴・研究助成は行ごとにホームへの掲載を指定 |
-| [WebsiteCMS/Articles](../Articles/) | 記事の Markdown と `images/記事ファイル名/` に置く画像 |
-| [WebsiteCMS/Photos](../Photos/)・[publications.bib](../publications.bib) | ホーム用の写真と業績。全件が掲載対象 |
-| [config/site.yaml](../../config/site.yaml) | 公開 URL、時計、著作権表示の年、解析の設定 |
-| [cms/plugin](../../cms/plugin/) | Obsidian のボタン、入力画面、プレビュー。Node.js 側の入口は `obsidian.mjs` |
-| [cms/sync](../../cms/sync/)・[cms/images](../../cms/images/) | 入力の検査、掲載データの選別、画像処理、プレビューと書き出し |
-| [site/src](../../site/src/) | SvelteKit の画面、記事の描画、デザイン |
-| [cms/publish](../../cms/publish/) | 送信ファイルと公開先の確認、Git での送信 |
-| [cv](../../cv/) | 任意の PDF 生成。サイト単体のビルドには TeX や Python が不要 |
-| [examples](../../examples/) | 架空のデータを使った記入例。自動的には読み込まれない |
+| [WebsiteCMS/AGENTS](agent-instructions.md) | Guides, design notes and agent instructions. Excluded from public files. |
+| [WebsiteCMS/Admin.md](../Admin.md) | The plugin supplies buttons and forms. Bases supplies the checkboxes in the posts table. |
+| [WebsiteCMS/Profile.yaml](../Profile.yaml) | Name, bio, News, Links, CV and Softwares. Each experience, education, award or grant entry controls its own homepage visibility. |
+| [WebsiteCMS/Articles](../Articles/) | Markdown posts and their images in `images/<post filename without extension>/`. |
+| [WebsiteCMS/Photos](../Photos/) and [publications.bib](../publications.bib) | All supported homepage photos and all publications. |
+| [config/site.yaml](../../config/site.yaml) | Public URL, clock, copyright year and analytics settings. |
+| [cms/plugin](../../cms/plugin/) | Obsidian controls, forms and previews. The Node.js entry point is `obsidian.mjs`. |
+| [cms/sync](../../cms/sync/) and [cms/images](../../cms/images/) | Validation, content selection, image processing, previews and exports. |
+| [site/src](../../site/src/) | SvelteKit pages, post rendering and styles. |
+| [cms/publish](../../cms/publish/) | Checks the files and destination, then sends the site via Git. |
+| [cv](../../cv/) | Optional PDF generation. The website builds without TeX or Python. |
+| [examples](../../examples/) | Fictional entries for reference. ScholarKit reads them only if you copy them into the active files. |
 
-## 編集から表示まで
+## From editing to publishing
 
-Admin のボタンを押すと、専用プラグインが `cms/plugin/obsidian.mjs` に操作を渡します。投稿の本文と公開用の項目を選び出し、SvelteKit が HTML に変換します。項目が空なら、そのセクションとナビゲーションを省きます。記事の URL は `/blog/slug/` です。
+When you click a button in Admin, the plugin passes the action to `cms/plugin/obsidian.mjs`. The build selects the relevant post content and public fields. SvelteKit renders the HTML, skipping empty sections and their navigation links. Each post has a URL of the form `/blog/slug/`.
 
-Preview は一時フォルダにサイトを作り、同じパソコンでだけ見られるようにします。Preview Post で対象の下書きを含められます。Export と Publish は毎回、公開対象を選び直します。Publish はさらにファイル一覧と内容が確認時と同じか検査してから、一時的な Git リポジトリで送信します。
+**Preview** builds a temporary site accessible only on your computer. **Preview Post** can include the selected draft. **Export** and **Publish…** each select public content afresh. Before sending files, Publish checks that the file list and contents still match what you reviewed. It uses a temporary Git repository for the transfer.
 
-## 再生成されるもの
+## Generated files
 
-`WebsiteCMS/.obsidian/plugins/website-tools/` はプラグインのコピーです。実装は `cms/plugin/` で編集します。`site/content/`、`site/static/blog/`、生成したアイコン、`publish/` は書き出し先です。ここに原稿や保管用のデータを置かないでください。
+`WebsiteCMS/.obsidian/plugins/website-tools/` holds an installed copy of the plugin. Edit the source in `cms/plugin/`. The build can replace `site/content/`, `site/static/blog/`, generated icons and `publish/`. Keep source files and backups elsewhere.

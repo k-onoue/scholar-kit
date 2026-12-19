@@ -1,29 +1,29 @@
-# 任意の機能
+# Optional features
 
-通常のサイトは Obsidian と Node.js だけで作れます。ここでは必要になったときに追加できる機能を説明します。
+Obsidian and Node.js are enough to build the basic site. Add the tools below only when you need them.
 
-## CV を PDF にする
+## CV
 
-1. Admin の **Profile.yaml** から `cv` 以下を自分の内容に書き換えます。[経歴の編集](guide.md#経歴を編集する) でホームにも掲載する行を選びます。連絡先・研究関心・言語は CV 専用です。リンクは `web` と `cv` で掲載先を指定できます。[Profile の記入例](../../examples/Profile-with-CV.yaml) と [BibTeX の例](../../examples/publications.bib) も参照できます。
-2. 生成する Mac に uv、Python 3.12 以上、FontTools、XeLaTeX、latexmk を用意します。プレビューには Poppler の `pdftoppm` も使います。プロジェクト直下で `uv sync` を実行すると Python 用ライブラリが入ります。別途 `fonttools` コマンドが使えることを確認してください。
-3. `~/Library/Fonts/` に `HankenGrotesk[wght].ttf` と `HankenGrotesk-Italic[wght].ttf` を置きます。日本語には `NotoSansJP[wght].ttf` と xeCJK を使います。顔写真を入れる場合は `cv/profile.pdf` を用意します。
-4. Admin を開き直して **Preview CV** で確認し、**Save CV** で `cv/resume.pdf` に保存します。ターミナルからは `npm run cv` でも生成できます。
+1. Open **Profile.yaml** in Admin and replace the entries under `cv`. Choose which [background entries](guide.md#Background) to show on the homepage. Contact details, research interests and languages appear only in the CV. Each link has separate `web` and `cv` settings. See the [example profile](../../examples/Profile-with-CV.yaml) and [sample BibTeX entries](../../examples/publications.bib).
+2. On the Mac that will generate the PDF, install uv, Python 3.12 or newer, FontTools, XeLaTeX and latexmk. The preview also uses `pdftoppm` from Poppler. Run `uv sync` in the project root to install the Python libraries. Check that the `fonttools` command is available.
+3. Put `HankenGrotesk[wght].ttf` and `HankenGrotesk-Italic[wght].ttf` in `~/Library/Fonts/`. For Japanese text, add `NotoSansJP[wght].ttf` and install xeCJK. To include a portrait, supply `cv/profile.pdf`.
+4. Reopen Admin and click **Preview CV**. Click **Save CV** to write `cv/resume.pdf`. You can also run `npm run cv` in Terminal.
 
-[変換処理](../../cms/sync/profile.mjs) が Profile から CV 用項目を選び、[レンダラー](../../cv/scripts/render_cv.py) が BibTeX と合わせて [LaTeX のひな型](../../cv/templates/cv-template.tex.tpl) に流し込みます。XeLaTeX で一時フォルダに PDF を生成し、プレビューでは各ページを画像にします。CV のメールアドレスや PDF はサイトへ送信しません。
+The [profile converter](../../cms/sync/profile.mjs) selects the CV fields. The [renderer](../../cv/scripts/render_cv.py) combines them with the BibTeX entries and fills in the [LaTeX template](../../cv/templates/cv-template.tex.tpl). XeLaTeX creates a PDF in a temporary folder. The preview turns each page into an image. The CV email address and PDF stay off the website.
 
-業績は `keywords` に `journal`、`international`、`domestic`、`preprint` などを指定できます。`non-archival` は発表の欄に入ります。その他の項目は Other Publications に入り、空の分類は隠れます。Web と CV の分類はそれぞれ [サイトの表示処理](../../site/src/lib/content/publications.ts) と [CV の設定](../../cv/templates/cv-layout.json) で変更できます。
+Use BibTeX `keywords` such as `journal`, `international`, `domestic` and `preprint` to group publications. The `non-archival` keyword places an entry under presentations. Unmatched entries go under Other Publications. Adjust the groups in the [website code](../../site/src/lib/content/publications.ts) and [CV layout](../../cv/templates/cv-layout.json).
 
-CV は白地に黒い文字と細い区切り線で組版します。空の項目は見出しごと省略します。PDF を使わずサイトだけを運用する場合は、生成用のソフトを入れずに経歴を掲載できます。
+The CV uses black text and thin rules on a white page. Empty sections disappear along with their headings. You can display background entries on the site without installing any PDF tools.
 
-## 画像
+## Images
 
-記事の画像は通常 WebP に変換します。iPhone の HEIC、HEIF と BMP の変換には、該当形式を読み込める ImageMagick の `magick` コマンドも必要です。変換が失敗した場合は元ファイルを使います。画像を表示できるか、撮影情報が残っていないか、公開前に確認してください。
+ScholarKit normally converts post images to WebP. For HEIC or HEIF photos from an iPhone and for BMP files, install ImageMagick with a `magick` command that can read those formats. If conversion fails, the export includes the original file. Check browser support and embedded metadata before publishing.
 
-ホームの Photos は別扱いです。WebP、PNG、JPEG、GIF、AVIF をそのまま掲載するので、ファイルを置く前にサイズや位置情報を確認してください。
+The homepage uses WebP, PNG, JPEG, GIF and AVIF files from **Photos** unchanged. Check file sizes and location data before adding them.
 
-## アクセス解析
+## Analytics
 
-初期状態では解析はオフです。サイトの字体と一部のアイコンには Google Fonts と cdnjs を利用します。
+Analytics are off by default. The site uses Google Fonts for typefaces and cdnjs for some icons.
 
-- **GoatCounter** を使う場合は公開先 URL を設定し、Obsidian のコマンドパレットで **WebsiteCMS: Analytics** を開きます。自分のサイトコードと統計読み取り用トークンを入力します。サイトコードは [config/site.yaml](../../config/site.yaml)、トークンは Mac のキーチェーンに保存します。再公開すると指定した公開先で計測を開始します。
-- **Google Search Console** は、公開先の所有権を自分で確認した後、同じ設定ファイルの `searchConsole` を `true` にします。Admin を開き直すと該当サイトの管理画面へのリンクが表示されます。
+- **GoatCounter**. Set your public URL, then open **WebsiteCMS: Analytics** in the Obsidian command palette. Enter your site code and a token with permission to read statistics. The site code goes in [config/site.yaml](../../config/site.yaml) and the token goes in your Mac's Keychain. Publish again to start counting visits on the configured site.
+- **Google Search Console**. Verify ownership of your site, then set `searchConsole` to `true` in the same configuration file. Reopen Admin to see a link to the site's Search Console dashboard.

@@ -200,11 +200,11 @@ test('email stays in the CV and cannot be published through links, text or BibTe
   const home = JSON.parse(files.get('site/content/home.json'));
   const link = { id: 'email', label: 'Email', url: 'mailto:test@example.org' };
   assert.throws(() => publicData({ ...home, links: [link] }, state.groups), /URL/);
-  assert.throws(() => publicData({ ...home, about: 'test@example.org' }, state.groups), /メール/);
+  assert.throws(() => publicData({ ...home, about: 'test@example.org' }, state.groups), /email address/);
   state.groups.publications[0].author = 'A <test@example.org>';
-  assert.throws(() => compile(state), /メール/);
+  assert.throws(() => compile(state), /email address/);
   profile((p) => { p.news[0].title = 'test@example.org'; });
-  assert.throws(() => compile(read()), /メール/);
+  assert.throws(() => compile(read()), /email address/);
   profile((p) => { p.links = [{ ...link, web: true, cv: false }]; });
   assert.throws(() => read(), /URL/);
 });
@@ -300,7 +300,7 @@ test('images belong to the note filename, while their public URLs use the slug',
   assert(files.get('site/content/posts/second.md').includes('![図](/blog/second/figure.png)'));
   for (const wrong of ['item', '..', '%2e%2e', 'second']) {
     write('Articles/別の 記事', { ...fields, slug: 'second' }, '![](images/' + wrong + '/figure.png)');
-    assert.throws(() => compile(read()), /画像/);
+    assert.throws(() => compile(read()), /Store images/);
   }
 });
 test('article images become WebP only on export, with orientation and distinct URLs', async (t) => {
@@ -476,7 +476,7 @@ test('only a confirmed sync applies whitespace-only formatting to the two vault 
   assert.equal(readFileSync(yaml, 'utf8'), source);
   assert.equal(readFileSync(bib, 'utf8'), raw);
   writeFileSync(bib, raw + '% edited\n');
-  await assert.rejects(sync(state, report.stamp), /変更/);
+  await assert.rejects(sync(state, report.stamp), /changed/);
   assert.equal(readFileSync(yaml, 'utf8'), source);
   assert.equal(readFileSync(bib, 'utf8'), raw + '% edited\n');
   writeFileSync(bib, raw);
@@ -659,17 +659,18 @@ test('a CV-only change invalidates a reviewed plan, including edits outside the 
   writeFileSync(bib, before + '\n% changed\n');
   assert.notEqual(plan(read()).stamp, initial.stamp);
   assert.equal(plan(read()).pdf, true);
-  await assert.rejects(sync(read(), initial.stamp), /変更がありました/);
+  await assert.rejects(sync(read(), initial.stamp), /content has changed/);
   writeFileSync(bib, before);
   profile((p) => { p.cv.languages = [{ name: 'Japanese', level: 'Native' }]; });
   assert.equal(plan(read()).pdf, true);
-  await assert.rejects(sync(read(), initial.stamp), /変更がありました/);
+  await assert.rejects(sync(read(), initial.stamp), /content has changed/);
 });
 test('preparing a draft is side-effect free and creating one does not clobber notes', (t) => {
   const { read, base } = fixture(t);
   const post = draft('posts', 'テスト', {}, base);
   assert.match(post.path, /^Articles\/\d{8}_post\.md$/);
   assert.match(post.text, /published: false/);
+  assert.match(post.text, /^lang: en$/m);
   assert(!existsSync(join(base, post.path)));
   const before = compile(read());
   for (const [kind, key] of [['news', 'title'], ['softwares', 'name']]) {

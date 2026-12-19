@@ -8,7 +8,7 @@ const originalImages = [];
 const files = compile(state, undefined, originalImages);
 files.delete(cvPath);
 for (const path of originalImages)
-  console.warn('WebP に変換できませんでした。撮影情報を含む原本で公開されます', path);
+  console.warn('WebP conversion failed. The export will include the original image and any embedded metadata from', path);
 const diff = changes(state.project, files);
 if (diff.write.length || diff.remove.length) writeSnapshot(state.project, files, diff);
 verifySnapshot(state.project);

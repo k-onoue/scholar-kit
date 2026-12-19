@@ -12,14 +12,14 @@ export const requireValue = (ok, message) => {
 export function requireNoEmail(text, source) {
   requireValue(
     !/mailto:|[\w.+-]@[\w.-]+\.[a-z]{2,}\b/i.test(text),
-    source + ' に公開できないメールアドレスまたはメールリンクがあります',
+    source + ' contains an email address or mail link that cannot be published.',
   );
 }
 
 export function validUrl(value) {
   requireValue(
     typeof value === 'string' && /^https?:\/\//i.test(value) && URL.canParse(value),
-    'URL を確認してください',
+    'Check the URL.',
   );
   return value;
 }
@@ -41,13 +41,13 @@ export function bibliography(raw, layout) {
         else if (ch === opener) depth++;
         else if (ch === closer) depth--;
       }
-      requireValue(!depth, 'BibTeX のコメントまたは定義を確認してください');
+      requireValue(!depth, 'Check the BibTeX comment or definition.');
       continue;
     }
     const keyMatch = /\s*([^,\s{}()]+)\s*,/y;
     keyMatch.lastIndex = heads.lastIndex;
     const key = keyMatch.exec(raw)?.[1];
-    requireValue(key, 'BibTeX の引用キーを確認してください');
+    requireValue(key, 'Check the BibTeX citation key.');
     heads.lastIndex = keyMatch.lastIndex;
     layout?.entry(match.index, heads.lastIndex, type, opener, key);
     const entry = { type, key };
@@ -63,7 +63,7 @@ export function bibliography(raw, layout) {
       field.lastIndex = pos;
       const spelling = field.exec(raw)?.[1];
       const name = spelling?.toLowerCase();
-      requireValue(name, 'BibTeX のフィールドを確認してください ' + key);
+      requireValue(name, 'Check the BibTeX fields for ' + key);
       layout?.field(pos, field.lastIndex, spelling);
       pos = field.lastIndex;
       const delim = raw[pos];
@@ -99,7 +99,7 @@ export function bibliography(raw, layout) {
         entry[name] = raw.slice(start, pos).trim();
       if (grouped) pos++;
     }
-    requireValue(raw[pos] === closer, 'BibTeX の閉じ括弧を確認してください ' + key);
+    requireValue(raw[pos] === closer, 'Check the closing delimiter for BibTeX entry ' + key);
     heads.lastIndex = pos + 1;
     layout?.end(heads.lastIndex);
     entries.push(entry);
@@ -122,7 +122,7 @@ export function catalog(root, bib = readFileSync(join(root, bibliographyPath), '
     .sort();
   requireValue(
     new Set(entries.map((entry) => entry.key)).size === entries.length,
-    'BibTeX の引用キーが重複しています',
+    'BibTeX citation keys must be unique.',
   );
   return { photos, publications: entries };
 }
@@ -131,7 +131,7 @@ export function publicData(home, groups) {
   const links = home.links.map(({ id, label, url }) => ({ id, label, url: validUrl(url) }));
   const references = (home.sections.includes('publications') ? groups.publications : []).map((entry) => {
     const { key, title, author, year, keywords } = entry;
-    requireValue(title, '業績のタイトルを確認してください ' + key);
+    requireValue(title, 'Check the publication title for ' + key);
     // Send only the link and venue actually used on the public page.
     const { type, journal, booktitle, howpublished, url, doi, pdf } = entry;
     const target = url || (doi && 'https://doi.org/' + doi) || pdf;

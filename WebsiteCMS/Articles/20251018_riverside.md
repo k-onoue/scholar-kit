@@ -1,21 +1,21 @@
 ---
-title: 秋の川辺で見つけたもの
+title: An Autumn Walk by the River
 slug: 20251018_riverside
 date: 2025-10-18
 published: true
 homepage: true
 pinned: false
 tags: [sample]
-summary: 山を見上げて、足元を見て。川沿いの散歩から二枚の写真。
-lang: ja
+summary: Two photos from a walk along the river, one looking up at the mountains and one looking down at my feet.
+lang: en
 ---
 
-木々の間を抜けると、道がそのまま川に続いていた。向こう岸の木はもう黄色いのに、日陰の草はまだ青々としている。
+The path led out of the woods and straight down to the river. The trees on the far bank had already turned yellow, but the grass in the shade was still a deep green.
 
-![黄葉した木々の間を流れる川と、その奥に連なる青い山](images/20251018_riverside/river.webp)
+![A river winding between golden trees with blue mountains in the distance](images/20251018_riverside/river.webp)
 
-水の流れを追いながら歩いていると、岸辺に大きなハートがあった。
+A little farther downstream, I spotted a heart on the riverbank.
 
-![川岸の砂利の上に立つハート形の大きな石](images/20251018_riverside/heart-stone.webp)
+![A large heart-shaped stone standing on the gravel by the river](images/20251018_riverside/heart-stone.webp)
 
-少し横に回ったら、ただのごつごつした石に戻ってしまいそうだ。
+I wondered if one step to the side would turn it back into an ordinary rock.

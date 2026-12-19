@@ -26,7 +26,7 @@ async function handle(request) {
   }
   if (action === 'validate') {
     if (path === 'publications.bib') return { text: formatBib(request.text) };
-    check(path === 'Profile.yaml', '対象外のファイルです。');
+    check(path === 'Profile.yaml', 'This action only supports Profile.yaml.');
     readProfile(root, profileData(request.text).value);
     return { text: formatProfile(request.text) };
   }
@@ -37,7 +37,7 @@ async function handle(request) {
     destination(url);
     const file = inside(root, 'config/site.yaml');
     const doc = parseDocument(readFileSync(file, 'utf8'));
-    check(!doc.errors.length && !doc.warnings.length && !doc.get('url'), 'config/site.yaml の url を確認してください。');
+    check(!doc.errors.length && !doc.warnings.length && !doc.get('url'), 'Check the url field in config/site.yaml.');
     doc.set('url', url);
     atomic(file, doc.toString());
     return { url };
@@ -64,19 +64,19 @@ async function handle(request) {
   if (action === 'plan') return plan(state);
   if (action === 'sync') return sync(state, stamp, allowRemoval === true);
   if (action === 'push') {
-    check(state.profile.web.name !== 'Your Name', '公開前に Profile で名前を変更してください。');
+    check(state.profile.web.name !== 'Your Name', 'Change your name in Profile before publishing.');
     const { url } = siteSettings(root);
-    check(url && request.url === url && request.digest, '公開先とファイルを確認してください。');
+    check(url && request.url === url && request.digest, 'Review the destination and files before publishing.');
     return publishPages(join(root, 'publish'), state, destination(url), request.digest);
   }
-  check(action === 'preview', '不明な操作です');
+  check(action === 'preview', 'Unknown action.');
   let article;
   if (path) {
     article = state.records.posts.find((n) => n.path === path);
-    check(article?.meta.slug, '記事の slug を指定してください');
+    check(article?.meta.slug, 'Specify a slug for the post.');
     check(
       state.records.posts.filter((n) => n.meta.slug === article.meta.slug).length === 1,
-      '記事の slug が重複しています',
+      'Two posts have the same slug.',
     );
   }
   const originalImages = [];

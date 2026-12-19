@@ -8,14 +8,14 @@ export function draft(kind, title, opts = {}, base = vault) {
   check(
     (kind === 'posts' || Object.hasOwn(lists, kind)) &&
       typeof title === 'string' && title.trim() && title.length <= 400,
-    'タイトルを入力してください',
+    'Enter a title of up to 400 characters.',
   );
   const now = new Date();
   const date =
     opts.date || new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   check(
     /^\d{4}-\d\d-\d\d$/.test(date) && new Date(date).toISOString().slice(0, 10) === date,
-    '日付を確認してください',
+    'Enter a valid date in YYYY-MM-DD format.',
   );
   const common = { date, published: false, homepage: true };
   if (kind !== 'posts') {
@@ -48,7 +48,7 @@ export function draft(kind, title, opts = {}, base = vault) {
     slug,
     ...common,
     summary: opts.summary || '',
-    lang: 'ja',
+    lang: 'en',
     tags: opts.tags || [],
     pinned: !!opts.pinned,
   };

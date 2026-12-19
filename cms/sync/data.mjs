@@ -17,7 +17,7 @@ export function profileData(source) {
   } catch {
     throw Error(profilePath + ' — use plain YAML without aliases.');
   }
-  check(value && typeof value === 'object' && !Array.isArray(value), 'Profile.yaml に name と about を記入してください。');
+  check(value && typeof value === 'object' && !Array.isArray(value), 'Enter a name and bio in the name and about fields of Profile.yaml.');
   const records = {};
   for (const [kind, key] of Object.entries(lists)) {
     const path = profilePath + ' ' + key;

@@ -56,7 +56,7 @@ function applyFormatting(base, edits) {
   // Check both originals again after any asynchronous build or PDF rendering.
   const pending = edits.map(({ path, original, text }) => {
     const file = inside(base, path);
-    check(readFileSync(file, 'utf8') === original, path + ' が変更されました。再確認してください');
+    check(readFileSync(file, 'utf8') === original, path + ' has changed. Review the file again.');
     return { file, text, mode: statSync(file).mode & 0o777 };
   });
   for (const { file, text, mode } of pending) atomic(file, text, mode);
@@ -106,7 +106,7 @@ async function stage(state, files) {
       const slug = key.slice('site/content/posts/'.length, -3);
       check(
         existsSync(join(tmp, 'publish/blog', slug, 'index.html')),
-        '記事ページを生成できませんでした ' + slug,
+        'Could not generate the page for post ' + slug,
       );
     }
     return tmp;
@@ -119,10 +119,10 @@ async function stage(state, files) {
 export async function sync(state, stamp, allowRemoval = false) {
   const { report, files, edits } = prepare(state);
   const { diff, stamp: current, pdf } = report;
-  check(stamp === current, '変更がありました。再読込して確認してください');
+  check(stamp === current, 'The content has changed. Reload and review it again.');
   check(
     !diff.remove.length || allowRemoval,
-    'URL や画像が削除されます。内容を確認後に --allow-removals を付けてください',
+    'This will remove URLs or images. Review the changes and run again with --allow-removals.',
   );
   if (!diff.write.length && !diff.remove.length && !pdf) {
     // An icon-only update has no snapshot diff. Validate it before pushing.
@@ -134,7 +134,7 @@ export async function sync(state, stamp, allowRemoval = false) {
   try {
     const bytes = pdf ? await renderCV({ ...state, bib: files.get(bibliographyPath) }) : null;
     const fresh = readSource(state.base, state.project);
-    check(plan(fresh).stamp === current, 'ビルド中に変更がありました。もう一度確認してください');
+    check(plan(fresh).stamp === current, 'The content changed during the build. Review it again.');
     if (diff.write.length || diff.remove.length) writeSnapshot(state.project, files, diff);
     verifySnapshot(state.project);
     await run(process.execPath, ['cms/sync/generate-site.js'], { cwd: state.project });
@@ -159,7 +159,7 @@ export async function exportSite(state) {
       const prior = readdirSync(dir);
       check(lstatSync(dir).isDirectory() && (!prior.length ||
         (prior.includes('_app') && prior.includes('.nojekyll') && prior.includes('index.html') && !prior.includes('.git'))),
-        'publish に別のファイルがあります。バックアップしてから再度実行してください。');
+        'The publish folder contains other files. Back them up before trying again.');
     }
     const next = mkdtempSync(join(state.project, '.website-output-'));
     const old = join(state.project, '.website-backup-' + randomUUID());

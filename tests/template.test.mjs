@@ -41,7 +41,7 @@ test('only name and about are needed, even with no CV, images, posts or bibliogr
     assert.equal(parse(draft(kind, 'New', {}, base).text)[key][0].published, false);
   }
   writeFileSync(profile, edited.text);
-  assert.throws(() => editProfile(base, p), /変更/);
+  assert.throws(() => editProfile(base, p), /has changed/);
 });
 
 test('public output refuses unexpected files, unknown article URLs and symlinks', t => {
@@ -83,11 +83,11 @@ test('an empty Pages repository receives only reviewed output and supports updat
   await send(first.digest);
   assert.equal(git('--git-dir=' + remote, 'rev-list', '--count', 'main'), '1');
   writeFileSync(join(dir, 'index.html'), 'second');
-  await assert.rejects(send(first.digest), /変わりました/);
+  await assert.rejects(send(first.digest), /files have changed/);
   await send(inspectPublic(dir, state).digest);
   assert.equal(git('--git-dir=' + remote, 'show', 'main:index.html'), 'second');
   assert.equal(git('--git-dir=' + remote, 'rev-list', '--count', 'main'), '2');
-  await assert.rejects(publishPages(dir, state, { owner: 'another', remote }, inspectPublic(dir, state).digest), /保護/);
+  await assert.rejects(publishPages(dir, state, { owner: 'another', remote }, inspectPublic(dir, state).digest), /protect an existing site/);
 });
 
 test('ScholarKit updates older Pages markers only for the same owner', async t => {
@@ -100,7 +100,7 @@ test('ScholarKit updates older Pages markers only for the same owner', async t =
   git('-c', 'user.name=test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'legacy');
   git('clone', '-q', '--bare', '.', remote);
   const { digest } = inspectPublic(dir, state);
-  await assert.rejects(publishPages(dir, state, { owner: 'other', remote }, digest), /保護/);
+  await assert.rejects(publishPages(dir, state, { owner: 'other', remote }, digest), /protect an existing site/);
   await publishPages(dir, state, { owner: 'sample', remote }, digest);
   assert.equal(git('--git-dir=' + remote, 'show', 'main:.website-pages'), 'scholar-kit/sample');
 });
@@ -114,6 +114,6 @@ test('never replace an existing unrelated site', async t => {
   git('-C', remote, 'add', '.');
   git('-C', remote, '-c', 'user.name=test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'existing');
   const head = git('-C', remote, 'rev-parse', 'HEAD');
-  await assert.rejects(publishPages(dir, state, { owner: 'test', remote }, inspectPublic(dir, state).digest), /保護/);
+  await assert.rejects(publishPages(dir, state, { owner: 'test', remote }, inspectPublic(dir, state).digest), /protect an existing site/);
   assert.equal(git('-C', remote, 'rev-parse', 'HEAD'), head);
 });
