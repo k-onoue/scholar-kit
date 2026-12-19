@@ -17,7 +17,7 @@ Edit text and photos in [Admin](../Admin.md). To change the layout or add fields
 
 ## Footer and license
 
-The footer shows the copyright year and the name from your profile, followed by “Powered by ScholarKit, a template by Keisuke Onoue.” The author's name links to his site. Edit [Footer.svelte](../../site/src/lib/components/Footer.svelte) to change the wording or layout.
+The footer shows the copyright year and the name from your profile, followed by “Powered by ScholarKit, a template by Keisuke Onoue.” ScholarKit links to the GitHub repository and the author's name links to his site. Edit [Footer.svelte](../../site/src/lib/components/Footer.svelte) to change the wording or layout.
 
 The code, documentation and five sample photos are available under the [Apache License 2.0](../../LICENSE). You can set separate terms for your own writing and photos. The author link is part of the template design. For redistribution requirements, see [Section 4 of the license](https://www.apache.org/licenses/LICENSE-2.0) and [NOTICE](../../NOTICE).
 

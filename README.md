@@ -2,6 +2,8 @@
 
 ScholarKit is a personal website template for researchers. Edit your profile and posts in Obsidian. Enter your experience, education, awards and grants once, then choose which CV entries to show on your homepage.
 
+[View the demo site](https://k-onoue.github.io/scholar-kit/)
+
 ## Get started
 
 Follow the [setup guide](WebsiteCMS/AGENTS/installation.md) to install Obsidian and Node.js on your Mac. In Terminal, run

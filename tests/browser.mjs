@@ -28,6 +28,9 @@ if (output) await mkdir(output, { recursive: true });
 
 async function checkFooter(page) {
   const footer = page.getByRole('contentinfo');
+  const project = footer.getByRole('link', { name: 'ScholarKit', exact: true });
+  assert.equal(await project.getAttribute('href'), 'https://github.com/k-onoue/scholar-kit');
+  assert.ok(await project.isVisible());
   const author = footer.getByRole('link', { name: 'Keisuke Onoue', exact: true });
   assert.equal(await author.getAttribute('href'), 'https://k-onoue.github.io/');
   assert.ok(await author.isVisible());
