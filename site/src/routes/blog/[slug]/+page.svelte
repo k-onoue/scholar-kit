@@ -1,8 +1,10 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import { formatDate } from "$lib/content/shared";
 
     import home from "$content/home.json";
     const hasPosts = home.sections.includes("posts");
+    const backLink = base + (hasPosts ? "/#posts" : "/");
     export let data;
 </script>
 
@@ -13,7 +15,7 @@
 <!-- Native fragment navigation respects the sticky header offset when returning home. -->
 <article id="blog-post" lang={data.lang} data-sveltekit-reload>
     <div class="post-header">
-        <a href={hasPosts ? "/#posts" : "/"} class="back-link"
+        <a href={backLink} class="back-link"
             ><i class="fas fa-arrow-left"></i> Back to {hasPosts ? "Posts" : "Home"}</a
         >
         <h1 class="post-title">{data.title}</h1>
@@ -25,7 +27,7 @@
             {#if data.tags && data.tags.length > 0}
                 <div class="post-tags">
                     {#each data.tags as tag}
-                        <a href={hasPosts ? "/#posts" : "/"} class="tag">{tag}</a>
+                        <a href={backLink} class="tag">{tag}</a>
                     {/each}
                 </div>
             {/if}

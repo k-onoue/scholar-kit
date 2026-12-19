@@ -1,6 +1,7 @@
 import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, existsSync, readFileSync, statSync, lstatSync, readdirSync, renameSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { demoFolder } from './settings.mjs';
 import { inspectPublic } from '../publish/check.mjs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -62,7 +63,7 @@ function applyFormatting(base, edits) {
   for (const { file, text, mode } of pending) atomic(file, text, mode);
 }
 
-async function stage(state, files) {
+async function stage(state, files, demo = false) {
   // Build a disposable site. Only the selected snapshot is copied, never the vault.
   const tmp = mkdtempSync(join(tmpdir(), 'website-preview-'));
   temps.add(tmp);
@@ -96,7 +97,10 @@ async function stage(state, files) {
     const webFiles = new Map(files);
     webFiles.delete(cvPath);
     writeSnapshot(tmp, webFiles);
-    const options = { cwd: tmp, maxBuffer: 4 * 1024 * 1024, timeout: 120000 };
+    const options = {
+      cwd: tmp, maxBuffer: 4 * 1024 * 1024, timeout: 120000,
+      env: { ...process.env, SCHOLARKIT_DEMO: demo ? '1' : '' },
+    };
     await run(process.execPath, ['cms/sync/generate-site.js'], options);
     const build = { ...options, cwd: join(tmp, 'site') };
     await run(process.execPath, ['../node_modules/@sveltejs/kit/svelte-kit.js', 'sync'], build);
@@ -147,11 +151,12 @@ export async function sync(state, stamp, allowRemoval = false) {
 }
 
 // Export a fresh snapshot. Never publish the preview (it may include a draft).
-export async function exportSite(state) {
+export async function exportSite(state, { demo = false } = {}) {
   const originalImages = [];
   const files = compile(state, undefined, originalImages);
-  const dir = inside(state.project, 'publish');
-  const tmp = await stage(state, files);
+  const output = demo ? demoFolder : 'publish';
+  const dir = inside(state.project, output);
+  const tmp = await stage(state, files, demo);
   try {
     const built = join(tmp, 'publish');
     const info = inspectPublic(built, state);
@@ -159,8 +164,9 @@ export async function exportSite(state) {
       const prior = readdirSync(dir);
       check(lstatSync(dir).isDirectory() && (!prior.length ||
         (prior.includes('_app') && prior.includes('.nojekyll') && prior.includes('index.html') && !prior.includes('.git'))),
-        'The publish folder contains other files. Back them up before trying again.');
+        'The ' + output + ' folder contains other files. Back them up before trying again.');
     }
+    mkdirSync(dirname(dir), { recursive: true });
     const next = mkdtempSync(join(state.project, '.website-output-'));
     const old = join(state.project, '.website-backup-' + randomUUID());
     try {

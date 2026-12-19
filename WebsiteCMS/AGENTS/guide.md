@@ -65,6 +65,8 @@ To take a post down, clear **Published** and publish the site again.
 
 ## Publishing
 
+These steps are for a personal site at the domain root. To deploy the ScholarKit sample under `/scholar-kit/`, follow the [demo workflow](publishing.md#Demo).
+
 1. Create an empty public GitHub repository dedicated to this site. Use your GitHub username in place of `username` in `username.github.io`. Leave the README and license options unchecked.
 2. Set up Git authentication using the [publishing guide](publishing.md).
 3. Click **Publish…**, enter your GitHub username and click **Save destination**. This saves the address locally.

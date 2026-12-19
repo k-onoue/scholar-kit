@@ -17,6 +17,9 @@ flowchart TD
     G --> H{"Review destination and files"}
     H -->|Publish| I["Dedicated GitHub Pages repository"]
     H -->|Cancel| J["Keep files locally"]
+    B --> M["Manual demo build from sample content"]
+    M --> N["Verify dist/pages/"]
+    N --> O["Project Pages via GitHub Actions"]
     B --> K["Generate CV if requested"]
     K --> L["Local PDF"]
 ```
@@ -42,6 +45,12 @@ When you click a button in Admin, the plugin passes the action to `cms/plugin/ob
 
 **Preview** builds a temporary site accessible only on your computer. **Preview Post** can include the selected draft. **Export** and **Publish…** each select public content afresh. Before sending files, Publish checks that the file list and contents still match what you reviewed. It uses a temporary Git repository for the transfer.
 
+## Project demo
+
+The [demo build](../../cms/publish/demo.mjs) uses the same public content filter as Export. It passes a demo flag only to the temporary build. [Build settings](../../cms/sync/settings.mjs) supply the full demo URL for the sitemap and its path for SvelteKit, page links and Markdown. Theme and font size preferences use separate keys on the shared origin.
+
+The [manual workflow](../../.github/workflows/demo-pages.yml) deploys the verified `dist/pages/` artifact to the project repository. It does not call the Git publisher used by Admin. See the [demo guide](publishing.md#Demo) for the destination and review steps.
+
 ## Generated files
 
-`WebsiteCMS/.obsidian/plugins/website-tools/` holds an installed copy of the plugin. Edit the source in `cms/plugin/`. The build can replace `site/content/`, `site/static/blog/`, generated icons and `publish/`. Keep source files and backups elsewhere.
+`WebsiteCMS/.obsidian/plugins/website-tools/` holds an installed copy of the plugin. Edit the source in `cms/plugin/`. The build can replace `site/content/`, `site/static/blog/`, generated icons, `publish/` and `dist/pages/`. Keep source files and backups elsewhere.

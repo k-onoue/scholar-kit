@@ -1,4 +1,5 @@
 <script>
+    import { base } from "$app/paths";
     import { page } from "$app/stores";
     import { onMount, onDestroy } from "svelte";
     import { formatDate } from "$lib/content/shared";
@@ -21,7 +22,7 @@
         ...sections.flatMap((/** @type {string} */ key) => items.filter(item => item.hash === "#" + key)),
     ];
 
-    $: activeHash = $page.url.pathname.startsWith("/blog/") ? "#posts" : $page.url.hash;
+    $: activeHash = $page.url.pathname.startsWith(base + "/blog/") ? "#posts" : $page.url.hash;
 
     let isMenuOpen = false;
     let isDarkMode = false;
@@ -54,7 +55,7 @@
         const theme = isDarkMode ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", theme);
         try {
-            localStorage.setItem("theme", theme);
+            localStorage.setItem(base ? base + ":theme" : "theme", theme);
         } catch {
             // Keep the theme usable when storage is disabled.
         }
@@ -78,7 +79,7 @@
     <div class="container">
         <nav>
             <div class="header-identity">
-                <a href="/" class="logo" on:click={closeMenu}>{home.name}</a>
+                <a href="{base}/" class="logo" on:click={closeMenu}>{home.name}</a>
                 <button
                     class="theme-toggle"
                     aria-label="Toggle dark mode"
@@ -103,7 +104,7 @@
                 {/if}
             </div>
             <FontSizeControl on:click={closeMenu} />
-            {#if navigation.length > 1 || $page.url.pathname !== "/"}
+            {#if navigation.length > 1 || $page.url.pathname !== base + "/"}
             <button
                 class="hamburger"
                 aria-label="Toggle navigation"
@@ -117,7 +118,7 @@
                 {#each navigation as link}
                     <li>
                         <a
-                            href="/{link.hash}"
+                            href="{base}/{link.hash}"
                             aria-current={activeHash === link.hash ? "location" : undefined}
                             on:click={closeMenu}
                         >{link.label}</a>

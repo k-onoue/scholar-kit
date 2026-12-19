@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import {
         filterPostsByTag,
         getPostTags,
@@ -55,7 +56,7 @@
                 <li>
                     <time class="item-date" datetime={post.date}>{formatDate(post.date)}</time>
                     <div>
-                        <a href="/blog/{post.slug}/" class="item-title">{post.pinned ? "📌 " : ""}{post.title}</a>
+                        <a href="{base}/blog/{post.slug}/" class="item-title">{post.pinned ? "📌 " : ""}{post.title}</a>
                     </div>
                 </li>
             {/each}

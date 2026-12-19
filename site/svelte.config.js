@@ -1,11 +1,27 @@
 import { readFileSync } from 'node:fs';
 import adapter from '@sveltejs/adapter-static';
 import { mdsvex } from 'mdsvex';
+import { basePath, siteLink } from '../cms/sync/settings.mjs';
 
 import remarkMath from 'remark-math';
 import rehypeKatexSvelte from 'rehype-katex-svelte';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
+
+// Resolve Markdown links and article images without rewriting code examples or external URLs.
+function prefixMarkdownLinks() {
+	function visit(node) {
+		if (node.type === 'element') {
+			for (const key of ['href', 'src']) {
+				if (typeof node.properties[key] === 'string') {
+					node.properties[key] = siteLink(node.properties[key]);
+				}
+			}
+		}
+		node.children?.forEach(visit);
+	}
+	return visit;
+}
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -14,6 +30,7 @@ const config = {
 			extensions: ['.md'],
 			remarkPlugins: [remarkMath],
 			rehypePlugins: [
+				prefixMarkdownLinks,
 				rehypeSlug,  // Must run before rehypeKatexSvelte to generate IDs from plain text
 				rehypeKatexSvelte,
 				[rehypeAutolinkHeadings, { behavior: 'wrap' }]
@@ -22,6 +39,7 @@ const config = {
 	],
 	extensions: ['.svelte', '.md'],
 	kit: {
+		paths: { base: basePath, relative: false },
 		prerender: {
 			handleUnseenRoutes({ routes, message }) {
 				// No published posts means there are no article URLs to prerender.

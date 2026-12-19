@@ -1,6 +1,8 @@
 <script lang="ts">
+    import { base } from "$app/paths";
     import { onMount } from "svelte";
 
+    const storageKey = base ? base + ":fontSize" : "fontSize";
     const defaultSize = 110;
     let size = defaultSize;
     let open = false;
@@ -15,8 +17,8 @@
         size = value;
         document.documentElement.style.fontSize = size === defaultSize ? "" : size + "%";
         try {
-            if (size === defaultSize) localStorage.removeItem("fontSize");
-            else localStorage.setItem("fontSize", String(size));
+            if (size === defaultSize) localStorage.removeItem(storageKey);
+            else localStorage.setItem(storageKey, String(size));
         } catch {
             // The size still applies to the current page.
         }

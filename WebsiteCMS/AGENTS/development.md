@@ -13,9 +13,13 @@ Run commands from the project root. For initial setup, run `npm ci` followed by 
 | `npm run check` | Checks Svelte components and types. |
 | `npm run build` followed by `npm run verify:public` | Builds the public files and checks allowed paths and posts. |
 | `npm run test:browser` | Tests the built site and posts in Chrome at mobile and desktop widths in both themes. |
+| `npm run build:pages` followed by `npm run verify:pages` | Builds the [project demo](publishing.md#Demo) in `dist/pages/` and checks public files, local links, stylesheets, images, icons and sitemap URLs. |
+| `npm run test:pages` | Runs Chrome against a server mounted only at `/scholar-kit/`. Checks navigation, direct article visits and isolation from the root site's display preferences. |
 | `uv run python -m unittest discover -s cv/scripts` | Runs the CV tests after changes to PDF generation. |
 
 `npm run website:check` shows the planned changes. The development command `npm run website:sync` also reformats the original YAML and BibTeX files. If a CV is configured, it uses the PDF generation tools as well.
+
+When changing site paths, build and test both the regular root site and the project demo. The browser commands accept a screenshot folder after `--`, for example `npm run test:pages -- dist/demo-screenshots`. Keep screenshots outside the deployment folder.
 
 ## Test a fresh clone
 

@@ -2,6 +2,15 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 
+// Only the isolated demo build receives this flag. Admin still accepts root URLs only.
+export const demoUrl = 'https://k-onoue.github.io/scholar-kit';
+export const demoFolder = 'dist/pages';
+export const basePath = process.env.SCHOLARKIT_DEMO === '1' ? new URL(demoUrl).pathname : '';
+
+export function siteLink(url) {
+  return /^\/(?!\/)/.test(url) ? basePath + url : url;
+}
+
 export function siteSettings(project) {
   const settings = parse(readFileSync(join(project, 'config/site.yaml'), 'utf8'));
   const { url = '', clockOffsetHours = null, goatcounter = '', searchConsole = false } = settings;
