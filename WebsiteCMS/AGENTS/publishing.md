@@ -5,7 +5,7 @@
 ScholarKit supports two separate publishing workflows:
 
 - **Personal site (domain root):** Use **Export** and review the files before running **Publish…** in Admin.
-- **Project demo (`/scholar-kit/`):** Use the manual GitHub Actions workflow under [Demo](#Demo). Keep any existing personal homepage separate from the demo.
+- GitHub Actions deploys the [project demo](#Demo) at `/scholar-kit/` on each push to `main` in `k-onoue/scholar-kit`. You can also start a deployment manually.
 
 ## Before you publish
 
@@ -76,13 +76,15 @@ Before deploying, inspect [WebsiteCMS](../) as well as the rendered output. The 
 
 The public source repository is visible separately from the rendered site — keep personal information out of commits to this repository.
 
-### Deploy after approval
+### Deploy the demo
 
-1. Confirm that `origin` is `https://github.com/k-onoue/scholar-kit.git`. After approval, commit the reviewed source and [workflow](../../.github/workflows/demo-pages.yml) and push them to `main`. (A push alone does not deploy the demo.)
-2. In [this project's Pages settings](https://github.com/k-onoue/scholar-kit/settings/pages), set **Build and deployment → Source** to **GitHub Actions** and leave the custom domain blank.
-3. Open **Actions → Deploy ScholarKit demo → Run workflow**, choose `main` and click **Run workflow**. The workflow verifies the repository, branch and Pages URL, builds from that commit, verifies the output, and uploads only `dist/pages/`.
+1. Confirm that `origin` is `https://github.com/k-onoue/scholar-kit.git`. For initial setup, select **GitHub Actions** as the source in [this project's Pages settings](https://github.com/k-onoue/scholar-kit/settings/pages) and leave the custom domain blank.
+2. After review and approval, push the changes to `main`. The push starts the [demo workflow](../../.github/workflows/demo-pages.yml) automatically.
+3. Follow the run in [Actions → Deploy ScholarKit demo](https://github.com/k-onoue/scholar-kit/actions/workflows/demo-pages.yml). The workflow checks the repository, branch and Pages URL, builds from the pushed commit, verifies the output and uploads only `dist/pages/`.
 4. Once deployment succeeds, open `https://k-onoue.github.io/scholar-kit/` and visit `https://k-onoue.github.io/scholar-kit/blog/20251018_riverside/` directly. Confirm that the photos render and that **Back to Posts** and **Home** stay under `/scholar-kit/`.
 
-For subsequent releases, review and push changes, then rerun the workflow. If a destination check fails, verify the project repository and its Pages source before retrying — never switch to the personal site repository to troubleshoot a demo deployment.
+To redeploy without a new push, open **Actions → Deploy ScholarKit demo → Run workflow**, select `main` and click **Run workflow**.
+
+If a destination check fails, verify the project repository and its Pages source before retrying. Keep the personal site repository and its settings untouched.
 
 See GitHub's guides for [Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [manual workflow runs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).

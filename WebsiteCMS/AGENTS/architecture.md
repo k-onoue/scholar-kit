@@ -32,7 +32,8 @@ flowchart TD
     end
 
     subgraph Demo["Project demo"]
-        B --> M["Manual demo build (sample content)"]
+        B --> P["Push to main or run the workflow manually"]
+        P --> M["Build demo with sample content"]
         M --> N["Verify dist/pages/"]
         N --> O["GitHub Actions → Project Pages"]
     end
@@ -84,7 +85,7 @@ The [demo build](../../cms/publish/demo.mjs) applies the same public content fil
 - It passes a demo flag only to the temporary build.
 - [Build settings](../../cms/sync/settings.mjs) supply the full demo URL for the sitemap and its subpath for SvelteKit, page links and Markdown.
 - Theme and font size preferences use separate storage keys on the shared origin.
-- The [manual workflow](../../.github/workflows/demo-pages.yml) deploys the verified `dist/pages/` artifact to the project repository and does not call the Admin Git publisher.
+- The [demo workflow](../../.github/workflows/demo-pages.yml) runs on each push to `main` in `k-onoue/scholar-kit` and can also be started manually on `main`. It deploys the verified `dist/pages/` artifact to the project's GitHub Pages site independently of Admin's Git publisher.
 
 See the [demo guide](publishing.md#Demo) for destination checks and review steps.
 
