@@ -19,8 +19,8 @@ Edit text and photos in [Admin](../Admin.md). When changing the layout or adding
 
 ## Footer and license
 
-- **Default footer text:** Displays the copyright year and your profile name, followed by “Powered by ScholarKit, a template by k-onoue.” (linking to the GitHub repository and the author's site). Edit [Footer.svelte](../../site/src/lib/components/Footer.svelte) to change wording or layout.
-- **License:** The code, documentation and five sample photos are licensed under the [Apache License 2.0](../../LICENSE). You may choose separate terms for your own writing and photos. The author link is part of the template design; for redistribution requirements, see [Section 4 of the license](https://www.apache.org/licenses/LICENSE-2.0) and [NOTICE](../../NOTICE).
+- The default footer shows the copyright year and your profile name, followed by “Powered by [ScholarKit](https://github.com/k-onoue/scholar-kit).” Edit [Footer.svelte](../../site/src/lib/components/Footer.svelte) to change wording or layout.
+- The code, documentation and five sample photos are licensed under the [Apache License 2.0](../../LICENSE). You may choose separate terms for your own writing and photos. For redistribution requirements, see [Section 4 of the license](https://www.apache.org/licenses/LICENSE-2.0) and [NOTICE](../../NOTICE).
 
 ## Working with a coding agent
 

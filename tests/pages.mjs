@@ -21,8 +21,7 @@ assert.equal(files.filter(f => /\/photo-\d+\.[\w-]+\.webp$/.test(f)).length, 3);
 
 function checkLink(value, from) {
   const url = new URL(value, new URL(from, home));
-  // The footer intentionally credits the author at a different site on this host.
-  if (value === 'https://k-onoue.github.io/' || url.origin !== home.origin) return;
+  if (url.origin !== home.origin) return;
   assert.ok(url.pathname.startsWith(home.pathname), `${from} escapes the demo at ${value}`);
   const path = url.pathname.slice(home.pathname.length);
   const target = url.pathname.endsWith('/') ? path + 'index.html' : path;

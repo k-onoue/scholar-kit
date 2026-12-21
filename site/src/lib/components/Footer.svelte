@@ -7,9 +7,7 @@
     <div class="container">
         <p>
             &copy; {copyrightYear} {home.name},
-            <span class="credit">Powered by <a href="https://github.com/k-onoue/scholar-kit" target="_blank" rel="noopener noreferrer">ScholarKit</a>,
-                <span class="byline">a template by <a href="https://k-onoue.github.io/" target="_blank" rel="noopener noreferrer">k-onoue</a>.</span>
-            </span>
+            <span class="credit">Powered by <a href="https://github.com/k-onoue/scholar-kit" target="_blank" rel="noopener noreferrer">ScholarKit</a>.</span>
         </p>
     </div>
 </footer>
@@ -21,10 +19,6 @@
 
     .credit {
         color: color-mix(in srgb, var(--text-color) 70%, var(--bg-color));
-    }
-
-    .byline {
-        display: inline-block;
     }
 
     a {

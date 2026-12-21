@@ -71,7 +71,7 @@ Before deploying, inspect [WebsiteCMS](../) as well as the rendered output. The 
 | --- | --- |
 | **Your Name**, fictional bio and seven public background entries | Drafts and source notes |
 | Three homepage photos and **An Autumn Walk by the River** (with two photos) | Plugin settings |
-| Footer link to the template author | CV-only fields and PDF |
+| Footer link to the ScholarKit repository | CV-only fields and PDF |
 | Site assets, icons, web manifest, `404.html`, sitemap, `robots.txt` and license notices | Analytics (disabled) |
 
 The public source repository is visible separately from the rendered site — keep personal information out of commits to this repository.
