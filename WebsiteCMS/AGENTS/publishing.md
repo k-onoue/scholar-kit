@@ -1,41 +1,61 @@
 # Publish your site
 
-For a personal site at the domain root, use **Export** and review the files before using **Publish…**. The [ScholarKit demo](#Demo) has its own manual GitHub Actions workflow. Keep an existing personal homepage separate from the demo.
+[Back to Admin](../Admin.md) · [Setup](installation.md) · [Editing](guide.md) · **Publishing** · [Customize](customization.md) · [Options](options.md) · [Architecture](architecture.md) · [Development](development.md) · [Agent rules](agent-instructions.md)
+
+ScholarKit supports two separate publishing workflows:
+
+- **Personal site (domain root):** Use **Export** and review the files before running **Publish…** in Admin.
+- **Project demo (`/scholar-kit/`):** Use the manual GitHub Actions workflow under [Demo](#Demo). Keep any existing personal homepage separate from the demo.
 
 ## Before you publish
 
-Review the [fictional background entries](guide.md#Background) and [sample photos and post](guide.md#Samples). If you change only your name, the site will show the sample experience, education, awards and grants under your name.
-
-- Use **Preview** to check your name, links, photos and posts. Anyone with the URL can read a post marked **Published**, even if it is missing from the homepage.
-- Choose **Export → Open folder** to inspect `publish/`. The export includes all homepage photos and all BibTeX entries. If an image could not be converted, review the original file listed in the export summary. Check for embedded location data.
-- Each export replaces `publish/`. Store a separate private backup of the whole project, including drafts, source files, CV and plugin.
+- **Replace fictional entries:** Review the [background entries](guide.md#Background) and [sample photos and post](guide.md#Samples). If you change only your name, the sample experience, education, awards and grants remain published under your name.
+- **Check public posts:** Use **Preview** to inspect your name, links, photos and posts. Anyone with the URL can read a post marked **Published**, even if **Home** is unchecked.
+- **Inspect the export folder:** Choose **Export → Open folder** to inspect `publish/`. Export includes all homepage photos and all BibTeX entries. If any image could not be converted, check the original file listed in the export summary for embedded location data.
+- **Keep a private backup:** Each export replaces `publish/`. Back up the entire project separately — including drafts, source files, CV and plugin.
 
 ## Set up GitHub Pages
 
-1. [Create a GitHub repository](https://github.com/new) named `username.github.io`, replacing `username` with your GitHub username. Choose **Public**. Keep it empty by skipping the README, license and `.gitignore`. If you already have a site there, see [other hosting options](#Alternatives).
-2. In Terminal, run `git --version` and follow any prompts to install the developer tools. If you can already push to GitHub over HTTPS, skip the next step.
-3. Install the [GitHub CLI](https://cli.github.com/) and run [`gh auth login`](https://cli.github.com/manual/gh_auth_login). Choose GitHub.com, HTTPS and browser sign-in. Allow Git to use your GitHub credentials. If you are signed in but Git cannot authenticate, [`gh auth setup-git`](https://cli.github.com/manual/gh_auth_setup-git) updates Git authentication on this Mac. Keep tokens out of your notes and configuration files.
-4. In Admin, click **Publish…**, enter only your GitHub username and click **Save destination**. ScholarKit saves your public URL in [config/site.yaml](../../config/site.yaml). No files leave your computer at this stage.
-5. Click **Publish…** again and review the destination and files. **Publish to GitHub** sends the reviewed site and a marker file called `.website-pages` to the `main` branch.
-6. Open **Settings → Pages** in the GitHub repository. Set the [publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) to **Deploy from a branch**. Select `main` and `/(root)` and save. After deployment, visit `https://username.github.io/`.
+1. **Create a repository:** [Create a new public GitHub repository](https://github.com/new) named `username.github.io` (replace `username` with your GitHub username). Leave README, license and `.gitignore` unchecked. If you already have a site there, see [Alternatives](#Alternatives).
+2. **Check Git:** Run `git --version` in Terminal and follow any prompts to install developer tools. If you can already push to GitHub over HTTPS, skip step 3.
+3. **Authenticate with GitHub CLI:**
+   - Install the [GitHub CLI](https://cli.github.com/) and run [`gh auth login`](https://cli.github.com/manual/gh_auth_login).
+   - Choose **GitHub.com**, **HTTPS** and browser sign-in, and allow Git to use your GitHub credentials.
+   - If you are signed in but Git cannot authenticate, run [`gh auth setup-git`](https://cli.github.com/manual/gh_auth_setup-git).
+   - Never store tokens in your notes or configuration files.
+4. **Save your destination:** In Admin, click **Publish…**, enter only your GitHub username and click **Save destination**. This writes your public URL to [config/site.yaml](../../config/site.yaml) without uploading any files.
+5. **Review and push:** Click **Publish…** again, verify the destination and file list, and click **Publish to GitHub**. ScholarKit pushes the reviewed files plus a `.website-pages` marker file to the `main` branch.
+6. **Enable Pages:** On GitHub, open **Settings → Pages**. Set the [publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) to **Deploy from a branch**, select `main` and `/(root)`, and save. Once deployed, visit `https://username.github.io/`.
 
 ## Publish an update
 
-After editing, open **Preview**, then **Publish…**. Review the destination and changes before clicking **Publish to GitHub**. Each update uses the commit message `save`. If nothing changed, ScholarKit skips the commit.
+1. Open **Preview**, then **Publish…**.
+2. Review the destination and changes, then click **Publish to GitHub**.
+   - Updates use the commit message `save`. If nothing changed, ScholarKit skips the commit.
 
-Each deployment replaces the entire site in the dedicated repository. Keep the marker file and avoid adding files directly on GitHub. ScholarKit stops if it finds an unrelated site or multiple branches. Removing a file from the live site may leave a copy in Git history.
+> [!NOTE]
+> Each deployment replaces the entire site in the dedicated repository. Keep `.website-pages` and avoid editing files directly on GitHub — ScholarKit stops if it detects an unrelated site or multiple branches. Remember that deleted files may remain in Git history.
 
 ## Alternatives
 
-To use an existing site or a custom domain, set `url` in [config/site.yaml](../../config/site.yaml) to the public URL without a trailing slash, such as `https://example.org`. Click **Export** and deploy only the contents of `publish/` to a static host. Admin and the standard build serve the domain root. Keep `url` free of path components. The project demo below uses a separate build for one specific subpath.
+For an existing site or a custom domain:
+
+1. Set `url` in [config/site.yaml](../../config/site.yaml) to your public URL without a trailing slash or path component (for example, `https://example.org`).
+2. Click **Export**.
+3. Upload only the contents of `publish/` to your static host.
+
+Admin and the standard build target the domain root only. The project demo below uses a separate build for a single subpath.
 
 ## Demo
 
-The ScholarKit project site belongs to [k-onoue/scholar-kit](https://github.com/k-onoue/scholar-kit). Its target is `https://k-onoue.github.io/scholar-kit/`. Leave the personal site repository, its Pages settings and its files untouched. **Do not use Admin → Publish… for this demo.** That button targets a dedicated user site at the domain root.
+The ScholarKit project demo belongs to [k-onoue/scholar-kit](https://github.com/k-onoue/scholar-kit) at `https://k-onoue.github.io/scholar-kit/`. Leave the personal site repository, its Pages settings and its files untouched.
+
+> [!WARNING]
+> **Do not use Admin → Publish… for this demo.** That button targets a dedicated user site at the domain root.
 
 ### Review locally
 
-From a fresh clone, run `npm ci`, then run the following commands from the project root.
+From a fresh clone, run `npm ci`, then build and verify the demo artifact from the project root:
 
 ```sh
 npm run build:pages
@@ -43,19 +63,26 @@ npm run verify:pages
 npm run test:pages
 ```
 
-The last command uses Chrome to serve and test a local copy under `/scholar-kit/`. The build replaces only `dist/pages/`. It leaves the normal `publish/` export and [config/site.yaml](../../config/site.yaml) intact.
+`test:pages` launches Chrome to serve and test a local copy under `/scholar-kit/`. The demo build replaces only `dist/pages/`, leaving `publish/` and [config/site.yaml](../../config/site.yaml) intact.
 
-Check the current contents of [WebsiteCMS](../) before deploying. The build checks for the sample name, post and photo collection. Review the text and images themselves as well. The demo displays **Your Name**, a fictional bio, seven public background entries, three homepage photos and **An Autumn Walk by the River** with two photos. The footer links to the template author. The artifact also contains site assets, icons, the web manifest, a 404 page, a sitemap, robots.txt and license notices.
+Before deploying, inspect [WebsiteCMS](../) as well as the rendered output. The build checks for the bundled sample name, post and photo collection:
 
-Drafts, source notes, plugin settings, CV-only fields and the PDF stay out of the Pages artifact. Analytics are disabled. The public source repository is visible separately from the rendered site. Keep personal information out of commits to this repository.
+| Included in the demo artifact | Excluded from the demo artifact |
+| --- | --- |
+| **Your Name**, fictional bio and seven public background entries | Drafts and source notes |
+| Three homepage photos and **An Autumn Walk by the River** (with two photos) | Plugin settings |
+| Footer link to the template author | CV-only fields and PDF |
+| Site assets, icons, web manifest, `404.html`, sitemap, `robots.txt` and license notices | Analytics (disabled) |
+
+The public source repository is visible separately from the rendered site — keep personal information out of commits to this repository.
 
 ### Deploy after approval
 
-1. Confirm that `origin` is `https://github.com/k-onoue/scholar-kit.git`. After approval, commit the reviewed source and [workflow](../../.github/workflows/demo-pages.yml) and push them to `main`. A push alone does not deploy the demo.
-2. In [this project's Pages settings](https://github.com/k-onoue/scholar-kit/settings/pages), choose **GitHub Actions** under **Build and deployment → Source**. Leave the custom domain blank. The repository already includes the workflow.
-3. Open **Actions → Deploy ScholarKit demo → Run workflow**, choose `main` and click **Run workflow**. The workflow checks the repository, branch and Pages URL. It builds from the selected commit, verifies the public files and uploads only the contents of `dist/pages/`.
-4. After the deployment succeeds, open `https://k-onoue.github.io/scholar-kit/` and visit `https://k-onoue.github.io/scholar-kit/blog/20251018_riverside/` directly. Check the photos, **Back to Posts** and **Home**. Both links should stay under `/scholar-kit/`.
+1. Confirm that `origin` is `https://github.com/k-onoue/scholar-kit.git`. After approval, commit the reviewed source and [workflow](../../.github/workflows/demo-pages.yml) and push them to `main`. (A push alone does not deploy the demo.)
+2. In [this project's Pages settings](https://github.com/k-onoue/scholar-kit/settings/pages), set **Build and deployment → Source** to **GitHub Actions** and leave the custom domain blank.
+3. Open **Actions → Deploy ScholarKit demo → Run workflow**, choose `main` and click **Run workflow**. The workflow verifies the repository, branch and Pages URL, builds from that commit, verifies the output, and uploads only `dist/pages/`.
+4. Once deployment succeeds, open `https://k-onoue.github.io/scholar-kit/` and visit `https://k-onoue.github.io/scholar-kit/blog/20251018_riverside/` directly. Confirm that the photos render and that **Back to Posts** and **Home** stay under `/scholar-kit/`.
 
-For subsequent releases, review and push the changes, then run the workflow again. If a destination check fails, check the project repository and its Pages source before retrying. Never switch to the personal site repository to resolve a demo deployment issue.
+For subsequent releases, review and push changes, then rerun the workflow. If a destination check fails, verify the project repository and its Pages source before retrying — never switch to the personal site repository to troubleshoot a demo deployment.
 
-See GitHub's [Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [manual runs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow) guides.
+See GitHub's guides for [Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [manual workflow runs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).

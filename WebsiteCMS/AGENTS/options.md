@@ -1,29 +1,50 @@
 # Optional features
 
-Obsidian and Node.js are enough to build the basic site. Add the tools below only when you need them.
+[Back to Admin](../Admin.md) · [Setup](installation.md) · [Editing](guide.md) · [Publishing](publishing.md) · [Customize](customization.md) · **Options** · [Architecture](architecture.md) · [Development](development.md) · [Agent rules](agent-instructions.md)
+
+Obsidian and Node.js are enough to build the basic site. Install the tools below only if you need them.
 
 ## CV
 
-1. Open **Profile.yaml** in Admin and replace the entries under `cv`. Choose which [background entries](guide.md#Background) to show on the homepage. Contact details, research interests and languages appear only in the CV. Each link has separate `web` and `cv` settings. See the [example profile](../../examples/Profile-with-CV.yaml) and [sample BibTeX entries](../../examples/publications.bib).
-2. On the Mac that will generate the PDF, install uv, Python 3.12 or newer, FontTools, XeLaTeX and latexmk. The preview also uses `pdftoppm` from Poppler. Run `uv sync` in the project root to install the Python libraries. Check that the `fonttools` command is available.
-3. Put `HankenGrotesk[wght].ttf` and `HankenGrotesk-Italic[wght].ttf` in `~/Library/Fonts/`. For Japanese text, add `NotoSansJP[wght].ttf` and install xeCJK. To include a portrait, supply `cv/profile.pdf`.
-4. Reopen Admin and click **Preview CV**. Click **Save CV** to write `cv/resume.pdf`. You can also run `npm run cv` in Terminal.
+You can display background entries on the website without installing any PDF tools. To generate a PDF CV (black text and thin rules on white paper; empty sections and headings are omitted):
 
-The [profile converter](../../cms/sync/profile.mjs) selects the CV fields. The [renderer](../../cv/scripts/render_cv.py) combines them with the BibTeX entries and fills in the [LaTeX template](../../cv/templates/cv-template.tex.tpl). XeLaTeX creates a PDF in a temporary folder. The preview turns each page into an image. The CV email address and PDF stay off the website.
+1. **Edit your data:** Open **Profile.yaml** in Admin and replace the entries under `cv`. Control homepage visibility for each [background entry](guide.md#Background) and set `web` / `cv` flags per link. Contact details, research interests and languages stay CV-only. See the [example profile](../../examples/Profile-with-CV.yaml) and [sample BibTeX entries](../../examples/publications.bib).
+2. **Install PDF tools on your Mac:**
+   - Install `uv`, Python 3.12+, FontTools (`fonttools` command), XeLaTeX and `latexmk`.
+   - Install Poppler (`pdftoppm`) if you want page-image previews.
+   - Run `uv sync` from the project root to install Python dependencies.
+3. **Add fonts (and optional portrait):**
+   - Place `HankenGrotesk[wght].ttf` and `HankenGrotesk-Italic[wght].ttf` in `~/Library/Fonts/`.
+   - For Japanese text, also add `NotoSansJP[wght].ttf` and install `xeCJK`.
+   - To include a portrait photo, provide `cv/profile.pdf`.
+4. **Render:** Reopen Admin and click **Preview CV**, then **Save CV** to write `cv/resume.pdf` (or run `npm run cv` in Terminal).
 
-Use BibTeX `keywords` such as `journal`, `international`, `domestic` and `preprint` to group publications. The `non-archival` keyword places an entry under presentations. Unmatched entries go under Other Publications. Adjust the groups in the [website code](../../site/src/lib/content/publications.ts) and [CV layout](../../cv/templates/cv-layout.json).
+### How CV rendering works
 
-The CV uses black text and thin rules on a white page. Empty sections disappear along with their headings. You can display background entries on the site without installing any PDF tools.
+The [profile converter](../../cms/sync/profile.mjs) selects CV-specific fields; the [renderer](../../cv/scripts/render_cv.py) combines them with BibTeX entries and fills in the [LaTeX template](../../cv/templates/cv-template.tex.tpl). XeLaTeX compiles the PDF in a temporary folder, and previews convert each page to an image. Your CV email address and PDF stay off the website.
+
+### Grouping publications by BibTeX `keywords`
+
+| Keyword | Website group | CV group |
+| --- | --- | --- |
+| `journal` | Journal Articles | JOURNAL ARTICLES |
+| `international` | International Conferences | INTERNATIONAL CONFERENCES |
+| `domestic` | Domestic Conferences | DOMESTIC CONFERENCES |
+| `preprint`, `preprints`, `under-review` | Preprints / Under Review | PREPRINTS |
+| `non-archival` | Workshop / Academic Presentations | ACADEMIC PRESENTATIONS (NON-ARCHIVAL) |
+| `workshop` | Workshop / Academic Presentations | OTHER PUBLICATIONS *(unless also `non-archival`)* |
+| *(unmatched)* | Other Publications | OTHER PUBLICATIONS |
+
+Customize these mappings in the [website code](../../site/src/lib/content/publications.ts) and [CV layout](../../cv/templates/cv-layout.json).
 
 ## Images
 
-ScholarKit normally converts post images to WebP. For HEIC or HEIF photos from an iPhone and for BMP files, install ImageMagick with a `magick` command that can read those formats. If conversion fails, the export includes the original file. Check browser support and embedded metadata before publishing.
-
-The homepage uses WebP, PNG, JPEG, GIF and AVIF files from **Photos** unchanged. Check file sizes and location data before adding them.
+- **Post images:** ScholarKit normally converts post images to WebP. To support iPhone HEIC/HEIF photos and BMP files, install ImageMagick with a `magick` command that can read those formats. If conversion fails, the original file is exported — check browser support and embedded metadata before publishing.
+- **Homepage photos:** WebP, PNG, JPEG, GIF and AVIF files in **Photos** are used unchanged. Check file sizes and location metadata before adding them.
 
 ## Analytics
 
-Analytics are off by default. The site uses Google Fonts for typefaces and cdnjs for some icons.
+Analytics are disabled by default. Note that the site loads typefaces from Google Fonts and some icons from cdnjs.
 
-- **GoatCounter**. Set your public URL, then open **WebsiteCMS: Analytics** in the Obsidian command palette. Enter your site code and a token with permission to read statistics. The site code goes in [config/site.yaml](../../config/site.yaml) and the token goes in your Mac's Keychain. Publish again to start counting visits on the configured site.
-- **Google Search Console**. Verify ownership of your site, then set `searchConsole` to `true` in the same configuration file. Reopen Admin to see a link to the site's Search Console dashboard.
+- **GoatCounter:** Set your public URL first, then open **WebsiteCMS: Analytics** from the Obsidian command palette. Enter your site code (stored in [config/site.yaml](../../config/site.yaml)) and a token with permission to read statistics (stored in your Mac's Keychain). Publish again to start counting visits on the configured site.
+- **Google Search Console:** Verify ownership of your site, then set `searchConsole: true` in [config/site.yaml](../../config/site.yaml). Reopen Admin to reveal a link to the Search Console dashboard.
