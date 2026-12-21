@@ -1,25 +1,43 @@
 # ScholarKit
 
-ScholarKit is a personal website template for researchers. Edit your profile and posts in Obsidian. Enter your experience, education, awards and grants once, then choose which CV entries to show on your homepage.
+ScholarKit is a personal website template for researchers. Using Obsidian as a CMS, you can manage your website content and CV in one place.
 
-[View the demo site](https://k-onoue.github.io/scholar-kit/)
+**[View the demo site](https://k-onoue.github.io/scholar-kit/)**
 
-## Get started
+## Get Started
 
-Follow the [setup guide](WebsiteCMS/AGENTS/installation.md) to install Obsidian and Node.js on your Mac. In Terminal, run
+Choose either option below to set up ScholarKit.
 
-```sh
-git clone https://github.com/k-onoue/scholar-kit.git
-```
+### Option 1: Set up with an AI agent
 
-Open the new `scholar-kit` folder in Finder and double-click [Setup.command](Setup.command). In Obsidian, open [WebsiteCMS](WebsiteCMS/) as a vault and enable the **WebsiteCMS** plugin.
+Have your AI agent read `AGENTS.md`, which indexes the documentation in [WebsiteCMS/AGENTS](WebsiteCMS/AGENTS).
 
-Open **Admin** in Reading view, save your name and bio in **Profile**, then click **Preview**.
+### Option 2: Set up manually
 
-Before you publish, replace or remove the [fictional background entries](WebsiteCMS/AGENTS/guide.md#Background) and review the [sample photos and post](WebsiteCMS/AGENTS/guide.md#Samples).
+1. Follow the [setup guide](WebsiteCMS/AGENTS/installation.md) to install Obsidian and Node.js on your Mac.
+2. Clone the repository in Terminal:
 
-[Editing guide](WebsiteCMS/AGENTS/guide.md) · [Publishing](WebsiteCMS/AGENTS/publishing.md) · [Customization](WebsiteCMS/AGENTS/customization.md) · [Optional features](WebsiteCMS/AGENTS/options.md)
+   ```sh
+   git clone https://github.com/k-onoue/scholar-kit.git
+   ```
+
+3. Open the new `scholar-kit` folder in Finder and double-click [Setup.command](Setup.command).
+4. In Obsidian, open [WebsiteCMS](WebsiteCMS/) as a vault and enable the **WebsiteCMS** plugin.
+5. Open **Admin** in Reading view, save your name and bio in **Profile**, then click **Preview**.
+
+> **Before you publish:** Replace or remove the [fictional background entries](WebsiteCMS/AGENTS/guide.md#Background), and review the [sample photos and post](WebsiteCMS/AGENTS/guide.md#Samples).
+
+## Documentation
+
+- [Editing guide](WebsiteCMS/AGENTS/guide.md)
+- [Publishing](WebsiteCMS/AGENTS/publishing.md)
+- [Customization](WebsiteCMS/AGENTS/customization.md)
+- [Optional features](WebsiteCMS/AGENTS/options.md)
+
+## Recommendation
+
+The default design is intentionally simple. Before publishing, feel free to ask your AI agent to customize the theme or add any extra features you need.
 
 ## License
 
-[Keisuke Onoue](https://k-onoue.github.io/) created ScholarKit. The code, documentation and five sample photos are available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
+Created by [k-onoue](https://k-onoue.github.io/). The code, documentation, and five sample photos are available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.

@@ -31,12 +31,12 @@ async function checkFooter(page) {
   const project = footer.getByRole('link', { name: 'ScholarKit', exact: true });
   assert.equal(await project.getAttribute('href'), 'https://github.com/k-onoue/scholar-kit');
   assert.ok(await project.isVisible());
-  const author = footer.getByRole('link', { name: 'Keisuke Onoue', exact: true });
+  const author = footer.getByRole('link', { name: 'k-onoue', exact: true });
   assert.equal(await author.getAttribute('href'), 'https://k-onoue.github.io/');
   assert.ok(await author.isVisible());
   const line = await footer.locator('p').innerText();
   assert.equal(line.replace(/\s+/g, ' ').trim(),
-    `© ${copyrightYear} ${state.profile.web.name}, Powered by ScholarKit, a template by Keisuke Onoue.`);
+    `© ${copyrightYear} ${state.profile.web.name}, Powered by ScholarKit, a template by k-onoue.`);
   assert.ok(await footer.evaluate(el => el.scrollWidth <= el.clientWidth));
 }
 

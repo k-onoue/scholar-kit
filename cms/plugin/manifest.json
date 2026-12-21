@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "minAppVersion": "1.10.0",
   "description": "Edit and publish a ScholarKit site, preview drafts, and create a local CV.",
-  "author": "Keisuke Onoue",
+  "author": "k-onoue",
   "authorUrl": "https://k-onoue.github.io/",
   "isDesktopOnly": true
 }
